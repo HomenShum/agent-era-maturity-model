@@ -1,0 +1,76 @@
+digraph AgentEraHistory {
+  graph [
+    rankdir=LR,
+    bgcolor="transparent",
+    pad="0.35",
+    nodesep="0.42",
+    ranksep="0.7",
+    fontname="Arial"
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    penwidth=1.4,
+    margin="0.14,0.10",
+    fontname="Arial",
+    fontsize=13,
+    color="#334155",
+    fontcolor="#0f172a"
+  ];
+
+  edge [
+    color="#64748b",
+    penwidth=2.1,
+    arrowsize=0.7
+  ];
+
+  foundation [
+    label="2017-2022\nfoundation\nTransformer -> GPT-3 -> ChatGPT\nconversation becomes the universal UI",
+    fillcolor="#dbeafe"
+  ];
+
+  tools [
+    label="2023\ntool-use wave\nPlugins, Auto-GPT, function calling,\nAssistants API, JSON mode",
+    fillcolor="#dcfce7"
+  ];
+
+  failures [
+    label="2023-2025\nfailure receipts\nloops, demo skepticism,\nprod authority incidents",
+    fillcolor="#fee2e2",
+    color="#991b1b"
+  ];
+
+  work [
+    label="2024-2025\nwork agents\nDevin, computer use,\nCopilot coding agent",
+    fillcolor="#fef3c7"
+  ];
+
+  standards [
+    label="2024-2025\nagent infrastructure\nMCP, AGENTS.md, AAIF,\ncontext engineering",
+    fillcolor="#ede9fe"
+  ];
+
+  horizon [
+    label="2025-2026\nmeasured pressure\nMETR task horizons,\nAI Index adoption,\nIEA energy, Epoch scaling",
+    fillcolor="#cffafe"
+  ];
+
+  moment2027 [
+    label="2027 moment\nagents accelerate coding and AI R&D\nstate, traces, evals, budgets become mandatory",
+    fillcolor="#f5d0fe",
+    color="#86198f",
+    penwidth=2.4
+  ];
+
+  moment2028 [
+    label="2028 moment\nagent labor needs an OS\ngoal graphs, parallel workers,\npermissions, rollbacks, governance",
+    fillcolor="#ccfbf1",
+    color="#0f766e",
+    penwidth=2.4
+  ];
+
+  foundation -> tools -> work -> standards -> horizon -> moment2027 -> moment2028;
+  tools -> failures [style=dashed, color="#ef4444", label="viral counter-content"];
+  failures -> standards [style=dashed, color="#ef4444", label="forces control plane"];
+}

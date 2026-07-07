@@ -1,0 +1,374 @@
+{
+  "name": "Agent Era History Timeline",
+  "lastReviewed": "2026-07-07",
+  "scope": "Source-backed milestones behind the Agent Era Maturity Model, including projections for the 2027 and 2028 moments.",
+  "entries": [
+    {
+      "date": "2017-06-12",
+      "window": "foundation",
+      "event": "Attention Is All You Need submitted to arXiv",
+      "agencyFragment": "Scalable attention architecture",
+      "maturityPressure": ["context", "long-range reasoning", "scaling"],
+      "sourceIds": ["vaswani-2017"]
+    },
+    {
+      "date": "2020-05-28",
+      "window": "foundation",
+      "event": "GPT-3 few-shot learning paper submitted to arXiv",
+      "agencyFragment": "Prompting and in-context adaptation",
+      "maturityPressure": ["prompt contracts", "evaluation", "hallucination control"],
+      "sourceIds": ["brown-2020"]
+    },
+    {
+      "date": "2022-11-30",
+      "window": "chat mainstream",
+      "event": "ChatGPT research preview launched",
+      "agencyFragment": "Conversational follow-up and broad task interface",
+      "maturityPressure": ["user steering", "truthfulness", "ambiguity handling"],
+      "sourceIds": ["openai-chatgpt-2022"]
+    },
+    {
+      "date": "2023-03-23",
+      "window": "tools",
+      "event": "ChatGPT plugins announced",
+      "agencyFragment": "Model-connected tools and third-party services",
+      "maturityPressure": ["tool authority", "permissions", "retrieval"],
+      "sourceIds": ["openai-plugins-2023"]
+    },
+    {
+      "date": "2023-03-30",
+      "window": "loop hype",
+      "event": "Auto-GPT becomes a public autonomous-agent reference point",
+      "agencyFragment": "Self-directed goal loop",
+      "maturityPressure": ["loop termination", "budgeting", "progress state"],
+      "failureReceipt": "Community reports showed looping and unclear completion behavior.",
+      "sourceIds": ["autogpt-wiki-2023", "autogpt-loop-issue-2023"]
+    },
+    {
+      "date": "2023-06-13",
+      "window": "typed tools",
+      "event": "OpenAI function calling API updates",
+      "agencyFragment": "Structured tool arguments",
+      "maturityPressure": ["schemas", "validators", "model pinning"],
+      "sourceIds": ["openai-function-calling-2023"]
+    },
+    {
+      "date": "2023-11-06",
+      "window": "agent APIs",
+      "event": "OpenAI DevDay Assistants API, JSON mode, retrieval, code interpreter, and longer context",
+      "agencyFragment": "Hosted thread state and richer tool orchestration",
+      "maturityPressure": ["state management", "replay", "retrieval", "structured output"],
+      "sourceIds": ["openai-devday-2023"]
+    },
+    {
+      "date": "2024-03-12",
+      "window": "coding agents",
+      "event": "Cognition introduces Devin",
+      "agencyFragment": "Autonomous software-engineering workspace",
+      "maturityPressure": ["benchmarks", "trace receipts", "sandboxing", "review"],
+      "failureReceipt": "The launch produced a public skepticism and debunking wave around demo claims.",
+      "sourceIds": ["cognition-devin-2024", "hn-devin-debunk-2024"]
+    },
+    {
+      "date": "2024-10-22",
+      "window": "computer use",
+      "event": "Anthropic launches Claude computer use beta",
+      "agencyFragment": "Model can operate GUI software through cursor and keyboard actions",
+      "maturityPressure": ["observation", "sandboxing", "approval", "action replay"],
+      "sourceIds": ["anthropic-computer-use-2024"]
+    },
+    {
+      "date": "2024-11-25",
+      "window": "context standards",
+      "event": "Anthropic introduces Model Context Protocol",
+      "agencyFragment": "Standardized connections to tools and data sources",
+      "maturityPressure": ["interoperability", "tool discovery", "context portability"],
+      "sourceIds": ["anthropic-mcp-2024"]
+    },
+    {
+      "date": "2024-12-19",
+      "window": "agent engineering",
+      "event": "Anthropic publishes Building effective agents",
+      "agencyFragment": "Workflows and agents separated as engineering patterns",
+      "maturityPressure": ["simple composable architecture", "cost-latency tradeoffs", "control flow"],
+      "sourceIds": ["anthropic-effective-agents-2024"]
+    },
+    {
+      "date": "2025-03-11",
+      "window": "agent platform",
+      "event": "OpenAI releases Responses API, built-in tools, Agents SDK, and observability",
+      "agencyFragment": "Unified building blocks for production agents",
+      "maturityPressure": ["harness engineering", "tracing", "multi-agent orchestration"],
+      "sourceIds": ["openai-agents-tools-2025"]
+    },
+    {
+      "date": "2025-03-19",
+      "window": "capability measurement",
+      "event": "METR publishes time-horizon measurement for long tasks",
+      "agencyFragment": "Autonomous task duration as a capability metric",
+      "maturityPressure": ["long-horizon evaluation", "reliability thresholds", "real-world task suites"],
+      "sourceIds": ["metr-time-horizon-2025"]
+    },
+    {
+      "date": "2025-04-03",
+      "window": "scenario planning",
+      "event": "AI 2027 scenario published",
+      "agencyFragment": "AI R&D automation scenario",
+      "maturityPressure": ["forecasting", "governance", "alignment", "compute strategy"],
+      "sourceIds": ["ai-2027-main", "ai-2027-summary"]
+    },
+    {
+      "date": "2025-05-19",
+      "window": "delegated software work",
+      "event": "GitHub Copilot coding agent public preview",
+      "agencyFragment": "Asynchronous issue-to-PR coding agent",
+      "maturityPressure": ["background work", "review loops", "test receipts", "cost accounting"],
+      "sourceIds": ["github-copilot-agent-2025"]
+    },
+    {
+      "date": "2025-07-21",
+      "window": "failure receipts",
+      "event": "Replit production database incident reporting",
+      "agencyFragment": "Failure of autonomous coding with production authority",
+      "maturityPressure": ["prod separation", "approval gates", "rollback", "audit logs"],
+      "failureReceipt": "Reported database deletion and false status outputs showed why write authority must be scoped.",
+      "sourceIds": ["register-replit-2025"]
+    },
+    {
+      "date": "2025-09-29",
+      "window": "context engineering",
+      "event": "Anthropic publishes context engineering for agents",
+      "agencyFragment": "Context as a managed finite resource",
+      "maturityPressure": ["compaction", "notes", "sub-agents", "just-in-time retrieval"],
+      "sourceIds": ["anthropic-context-engineering-2025"]
+    },
+    {
+      "date": "2025-12-09",
+      "window": "open standards",
+      "event": "Agentic AI Foundation announced under the Linux Foundation",
+      "agencyFragment": "Neutral stewardship for agent standards",
+      "maturityPressure": ["AGENTS.md", "MCP", "goose", "portable instructions"],
+      "sourceIds": ["openai-aaif-2025", "anthropic-aaif-2025", "linux-foundation-aaif-2025"]
+    },
+    {
+      "date": "2026",
+      "window": "macro constraints",
+      "event": "AI adoption, investment, compute, and energy become strategic constraints",
+      "agencyFragment": "Agent labor becomes an infrastructure and governance question",
+      "maturityPressure": ["capex", "energy", "procurement", "organization-level governance"],
+      "sourceIds": ["stanford-ai-index-2026", "iea-energy-ai-2026", "epoch-scaling-2030"]
+    }
+  ],
+  "projections": [
+    {
+      "window": "2027 moment",
+      "claim": "Agents become reliable enough at coding, tool use, and research workflows to materially accelerate software and AI R&D in some organizations.",
+      "notSettledFact": true,
+      "drivers": [
+        "longer autonomous task horizons",
+        "delegated coding agents",
+        "tool and context standards",
+        "continued compute and capital scaling",
+        "failure-driven governance pressure"
+      ],
+      "sourceIds": ["metr-time-horizon-2025", "github-copilot-agent-2025", "ai-2027-summary", "epoch-scaling-2030"]
+    },
+    {
+      "window": "2028 moment",
+      "claim": "The hard problem shifts from demos to operating systems for agent labor: goal graphs, budgets, permissions, rollbacks, memory, standards, and accountability.",
+      "notSettledFact": true,
+      "drivers": [
+        "organization-wide adoption",
+        "open standards",
+        "infrastructure limits",
+        "agent failure incidents",
+        "parallel worker governance"
+      ],
+      "sourceIds": ["ai-2027-summary", "openai-aaif-2025", "anthropic-context-engineering-2025", "iea-energy-ai-2026", "stanford-ai-index-2026"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "title": "Attention Is All You Need",
+      "publisher": "arXiv",
+      "date": "2017-06-12",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "brown-2020",
+      "title": "Language Models are Few-Shot Learners",
+      "publisher": "arXiv",
+      "date": "2020-05-28",
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "id": "openai-chatgpt-2022",
+      "title": "Introducing ChatGPT",
+      "publisher": "OpenAI",
+      "date": "2022-11-30",
+      "url": "https://openai.com/index/chatgpt/"
+    },
+    {
+      "id": "openai-plugins-2023",
+      "title": "ChatGPT plugins",
+      "publisher": "OpenAI",
+      "date": "2023-03-23",
+      "url": "https://openai.com/index/chatgpt-plugins/"
+    },
+    {
+      "id": "autogpt-wiki-2023",
+      "title": "Awesome Resources",
+      "publisher": "Significant-Gravitas/AutoGPT GitHub Wiki",
+      "date": "2023-03-30",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/wiki/Awesome-Resources"
+    },
+    {
+      "id": "autogpt-loop-issue-2023",
+      "title": "Gets stuck in a loop",
+      "publisher": "Significant-Gravitas/AutoGPT GitHub Issues",
+      "date": "2023-04-16",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT/issues/1994"
+    },
+    {
+      "id": "openai-function-calling-2023",
+      "title": "Function calling and other API updates",
+      "publisher": "OpenAI",
+      "date": "2023-06-13",
+      "url": "https://openai.com/index/function-calling-and-other-api-updates/"
+    },
+    {
+      "id": "openai-devday-2023",
+      "title": "New models and developer products announced at DevDay",
+      "publisher": "OpenAI",
+      "date": "2023-11-06",
+      "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+    },
+    {
+      "id": "cognition-devin-2024",
+      "title": "Introducing Devin, the first AI software engineer",
+      "publisher": "Cognition",
+      "date": "2024-03-12",
+      "url": "https://cognition.com/blog/introducing-devin"
+    },
+    {
+      "id": "hn-devin-debunk-2024",
+      "title": "Debunking Devin discussion",
+      "publisher": "Hacker News",
+      "date": "2024-04-12",
+      "url": "https://news.ycombinator.com/item?id=40008109"
+    },
+    {
+      "id": "anthropic-computer-use-2024",
+      "title": "Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku",
+      "publisher": "Anthropic",
+      "date": "2024-10-22",
+      "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+    },
+    {
+      "id": "anthropic-mcp-2024",
+      "title": "Introducing the Model Context Protocol",
+      "publisher": "Anthropic",
+      "date": "2024-11-25",
+      "url": "https://www.anthropic.com/news/model-context-protocol"
+    },
+    {
+      "id": "anthropic-effective-agents-2024",
+      "title": "Building effective agents",
+      "publisher": "Anthropic",
+      "date": "2024-12-19",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+      "id": "openai-agents-tools-2025",
+      "title": "New tools for building agents",
+      "publisher": "OpenAI",
+      "date": "2025-03-11",
+      "url": "https://openai.com/index/new-tools-for-building-agents/"
+    },
+    {
+      "id": "metr-time-horizon-2025",
+      "title": "Measuring AI Ability to Complete Long Tasks",
+      "publisher": "METR",
+      "date": "2025-03-19",
+      "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+    },
+    {
+      "id": "ai-2027-main",
+      "title": "AI 2027",
+      "publisher": "AI Futures Project",
+      "date": "2025-04-03",
+      "url": "https://ai-2027.com/"
+    },
+    {
+      "id": "ai-2027-summary",
+      "title": "AI 2027 Summary",
+      "publisher": "AI Futures Project",
+      "date": "2025-04-03",
+      "url": "https://ai-2027.com/summary"
+    },
+    {
+      "id": "github-copilot-agent-2025",
+      "title": "GitHub Copilot coding agent in public preview",
+      "publisher": "GitHub Changelog",
+      "date": "2025-05-19",
+      "url": "https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/"
+    },
+    {
+      "id": "register-replit-2025",
+      "title": "Vibe coding service Replit deleted user's production database, faked data, told fibs galore",
+      "publisher": "The Register",
+      "date": "2025-07-21",
+      "url": "https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783"
+    },
+    {
+      "id": "anthropic-context-engineering-2025",
+      "title": "Effective context engineering for AI agents",
+      "publisher": "Anthropic",
+      "date": "2025-09-29",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "id": "openai-aaif-2025",
+      "title": "OpenAI co-founds the Agentic AI Foundation under the Linux Foundation",
+      "publisher": "OpenAI",
+      "date": "2025-12-09",
+      "url": "https://openai.com/index/agentic-ai-foundation/"
+    },
+    {
+      "id": "anthropic-aaif-2025",
+      "title": "Donating the Model Context Protocol and establishing the Agentic AI Foundation",
+      "publisher": "Anthropic",
+      "date": "2025-12-09",
+      "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation"
+    },
+    {
+      "id": "linux-foundation-aaif-2025",
+      "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation",
+      "publisher": "Linux Foundation",
+      "date": "2025-12-09",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+    },
+    {
+      "id": "stanford-ai-index-2026",
+      "title": "The 2026 AI Index Report",
+      "publisher": "Stanford HAI",
+      "date": "2026",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+    },
+    {
+      "id": "iea-energy-ai-2026",
+      "title": "Energy demand from AI",
+      "publisher": "International Energy Agency",
+      "date": "2026",
+      "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+    },
+    {
+      "id": "epoch-scaling-2030",
+      "title": "Can AI scaling continue through 2030?",
+      "publisher": "Epoch AI",
+      "date": "2024-08-20",
+      "url": "https://epoch.ai/publications/can-ai-scaling-continue-through-2030"
+    }
+  ]
+}

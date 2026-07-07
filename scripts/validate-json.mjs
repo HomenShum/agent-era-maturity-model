@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 const files = [
   "rubric/agent-era-maturity-rubric.json",
   "rubric/assessment-schema.json",
-  "examples/room-os-assessment.json"
+  "examples/room-os-assessment.json",
+  "data/agent-era-history-timeline.json"
 ];
 
 for (const file of files) {

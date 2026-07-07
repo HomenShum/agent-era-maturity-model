@@ -31,6 +31,23 @@ The maturity question is not "does it use an LLM?" The question is:
 
 > Can the system own work in a way humans can steer, inspect, bound, and trust?
 
+## History Timeline
+
+The rubric is grounded in a dated source timeline: Transformer foundations,
+ChatGPT, plugins, Auto-GPT, function calling, Assistants API, Devin, computer
+use, MCP, agent engineering guidance, Responses API, METR task horizons, AI
+2027, GitHub Copilot coding agent, Replit incident reporting, context
+engineering, AAIF, AI Index, IEA, and Epoch scaling.
+
+<p align="center">
+  <img src="assets/agent-era-history.svg" alt="Agent era history timeline through the projected 2027 and 2028 moments" width="960">
+</p>
+
+Read the full cited digest in
+[`docs/agent-era-history-timeline.md`](docs/agent-era-history-timeline.md) and
+the machine-readable source ledger in
+[`data/agent-era-history-timeline.json`](data/agent-era-history-timeline.json).
+
 ## Control Plane Stack
 
 An agent-era app needs more than a chat surface. The mature shape looks like a
@@ -86,6 +103,7 @@ The diagrams are the readable layer. The JSON is the source of truth.
 | [`rubric/agent-era-maturity-rubric.json`](rubric/agent-era-maturity-rubric.json) | Levels, dimensions, evidence requirements, maturity rules |
 | [`rubric/assessment-schema.json`](rubric/assessment-schema.json) | JSON Schema for a maturity assessment |
 | [`examples/room-os-assessment.json`](examples/room-os-assessment.json) | Example assessment for [Room OS](https://github.com/HomenShum/room-os) |
+| [`data/agent-era-history-timeline.json`](data/agent-era-history-timeline.json) | Source-backed agent-era history, news, and projection ledger |
 
 Minimal assessment shape:
 
@@ -196,6 +214,7 @@ Sources:
 | [`diagrams/control-plane-stack.puml`](diagrams/control-plane-stack.puml) | PlantUML via Kroki | [`assets/control-plane-stack.svg`](assets/control-plane-stack.svg) |
 | [`diagrams/assessment-flow.dot`](diagrams/assessment-flow.dot) | Graphviz via Kroki | [`assets/assessment-flow.svg`](assets/assessment-flow.svg) |
 | [`diagrams/context-harness-loop.d2`](diagrams/context-harness-loop.d2) | D2 via Kroki | [`assets/context-harness-loop.svg`](assets/context-harness-loop.svg) |
+| [`diagrams/agent-era-history.dot`](diagrams/agent-era-history.dot) | Graphviz via Kroki | [`assets/agent-era-history.svg`](assets/agent-era-history.svg) |
 
 Render locally:
 
