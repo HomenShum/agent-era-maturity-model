@@ -135,6 +135,14 @@
       "sourceIds": ["register-replit-2025"]
     },
     {
+      "date": "2025-08-28",
+      "window": "repo-native instructions",
+      "event": "AGENTS.md, CLAUDE.md, and repo instruction files become visible agent artifacts",
+      "agencyFragment": "Persistent project instructions and agent memory in committed Markdown",
+      "maturityPressure": ["project onboarding", "test gates", "style policy", "portable agent instructions"],
+      "sourceIds": ["github-agents-md-2025", "openai-codex-agents-md", "agents-md", "anthropic-claude-memory"]
+    },
+    {
       "date": "2025-09-29",
       "window": "context engineering",
       "event": "Anthropic publishes context engineering for agents",
@@ -143,12 +151,44 @@
       "sourceIds": ["anthropic-context-engineering-2025"]
     },
     {
+      "date": "2025-10-16",
+      "window": "agent skills",
+      "event": "Agent Skills and SKILL.md make reusable agent capabilities portable",
+      "agencyFragment": "Task-specific workflows packaged with instructions, scripts, references, and templates",
+      "maturityPressure": ["skill provenance", "sandboxing", "progressive disclosure", "supply-chain trust"],
+      "sourceIds": ["anthropic-agent-skills-2025", "agentskills-standard", "openai-codex-skills", "anthropic-skills-repo"]
+    },
+    {
       "date": "2025-12-09",
       "window": "open standards",
       "event": "Agentic AI Foundation announced under the Linux Foundation",
       "agencyFragment": "Neutral stewardship for agent standards",
       "maturityPressure": ["AGENTS.md", "MCP", "goose", "portable instructions"],
       "sourceIds": ["openai-aaif-2025", "anthropic-aaif-2025", "linux-foundation-aaif-2025"]
+    },
+    {
+      "date": "2026-02-11",
+      "window": "harness engineering",
+      "event": "Harness engineering becomes an explicit coding-agent discipline",
+      "agencyFragment": "Repository scaffolding, sensors, evals, and review loops around agents",
+      "maturityPressure": ["repo legibility", "human review", "eval gates", "agent-operable codebases"],
+      "sourceIds": ["openai-harness-engineering-2026", "fowler-harness-engineering"]
+    },
+    {
+      "date": "2026-06-07",
+      "window": "loop engineering",
+      "event": "Loop engineering names the recursive agent work cycle",
+      "agencyFragment": "Plan, act, observe, verify, revise, and stop as an engineered loop",
+      "maturityPressure": ["verifiers", "retry policy", "stop conditions", "budget guards"],
+      "sourceIds": ["addy-loop-engineering-2026", "langchain-loop-engineering-2026"]
+    },
+    {
+      "date": "2026",
+      "window": "agent identity and registries",
+      "event": "OpenClaw, ClawHub, and SOUL.md make assistant identity and skill registries explicit",
+      "agencyFragment": "Persona, capabilities, channel routing, and installable skills as files and packages",
+      "maturityPressure": ["identity", "persona provenance", "skill registries", "third-party skill risk"],
+      "sourceIds": ["openclaw-repo", "openclaw-skills", "openclaw-soul-template", "openclaw-clawhub"]
     },
     {
       "date": "2026",
@@ -167,11 +207,11 @@
       "drivers": [
         "longer autonomous task horizons",
         "delegated coding agents",
-        "tool and context standards",
+        "tool, context, instruction, skill, and identity artifacts",
         "continued compute and capital scaling",
         "failure-driven governance pressure"
       ],
-      "sourceIds": ["metr-time-horizon-2025", "github-copilot-agent-2025", "ai-2027-summary", "epoch-scaling-2030"]
+      "sourceIds": ["metr-time-horizon-2025", "github-copilot-agent-2025", "ai-2027-summary", "epoch-scaling-2030", "github-agents-md-2025", "anthropic-agent-skills-2025"]
     },
     {
       "window": "2028 moment",
@@ -182,9 +222,10 @@
         "open standards",
         "infrastructure limits",
         "agent failure incidents",
-        "parallel worker governance"
+        "parallel worker governance",
+        "repo-native instructions, skills, and persona files"
       ],
-      "sourceIds": ["ai-2027-summary", "openai-aaif-2025", "anthropic-context-engineering-2025", "iea-energy-ai-2026", "stanford-ai-index-2026"]
+      "sourceIds": ["ai-2027-summary", "openai-aaif-2025", "anthropic-context-engineering-2025", "iea-energy-ai-2026", "stanford-ai-index-2026", "agents-md", "agentskills-standard", "openclaw-soul-template"]
     }
   ],
   "sources": [
@@ -322,11 +363,67 @@
       "url": "https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783"
     },
     {
+      "id": "github-agents-md-2025",
+      "title": "Copilot coding agent now supports AGENTS.md custom instructions",
+      "publisher": "GitHub Changelog",
+      "date": "2025-08-28",
+      "url": "https://github.blog/changelog/2025-08-28-copilot-coding-agent-now-supports-agents-md-custom-instructions/"
+    },
+    {
+      "id": "openai-codex-agents-md",
+      "title": "AGENTS.md",
+      "publisher": "OpenAI Codex Docs",
+      "date": "2026",
+      "url": "https://developers.openai.com/codex/guides/agents-md"
+    },
+    {
+      "id": "agents-md",
+      "title": "AGENTS.md",
+      "publisher": "AGENTS.md",
+      "date": "2025",
+      "url": "https://agents.md/"
+    },
+    {
+      "id": "anthropic-claude-memory",
+      "title": "Manage Claude's memory",
+      "publisher": "Anthropic Claude Code Docs",
+      "date": "2026",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/memory"
+    },
+    {
       "id": "anthropic-context-engineering-2025",
       "title": "Effective context engineering for AI agents",
       "publisher": "Anthropic",
       "date": "2025-09-29",
       "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "id": "anthropic-agent-skills-2025",
+      "title": "Equipping agents for the real world with Agent Skills",
+      "publisher": "Anthropic",
+      "date": "2025-10-16",
+      "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+    },
+    {
+      "id": "agentskills-standard",
+      "title": "Agent Skills",
+      "publisher": "Agent Skills",
+      "date": "2025",
+      "url": "https://agentskills.io/home"
+    },
+    {
+      "id": "openai-codex-skills",
+      "title": "Codex Skills",
+      "publisher": "OpenAI Codex Docs",
+      "date": "2026",
+      "url": "https://developers.openai.com/codex/skills"
+    },
+    {
+      "id": "anthropic-skills-repo",
+      "title": "anthropics/skills",
+      "publisher": "GitHub",
+      "date": "2025",
+      "url": "https://github.com/anthropics/skills"
     },
     {
       "id": "openai-aaif-2025",
@@ -348,6 +445,83 @@
       "publisher": "Linux Foundation",
       "date": "2025-12-09",
       "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+    },
+    {
+      "id": "openai-harness-engineering-2026",
+      "title": "Harness engineering for building coding agents",
+      "publisher": "OpenAI",
+      "date": "2026-02-11",
+      "url": "https://openai.com/index/harness-engineering/"
+    },
+    {
+      "id": "fowler-harness-engineering",
+      "title": "Harness Engineering",
+      "publisher": "Martin Fowler",
+      "date": "2026",
+      "url": "https://martinfowler.com/articles/harness-engineering.html"
+    },
+    {
+      "id": "addy-loop-engineering-2026",
+      "title": "Loop Engineering",
+      "publisher": "Addy Osmani",
+      "date": "2026-06-07",
+      "url": "https://addyosmani.com/blog/loop-engineering/"
+    },
+    {
+      "id": "langchain-loop-engineering-2026",
+      "title": "The Art of Loop Engineering",
+      "publisher": "LangChain",
+      "date": "2026-06-16",
+      "url": "https://www.langchain.com/blog/the-art-of-loop-engineering"
+    },
+    {
+      "id": "openclaw-repo",
+      "title": "openclaw/openclaw",
+      "publisher": "GitHub",
+      "date": "2026",
+      "url": "https://github.com/openclaw/openclaw"
+    },
+    {
+      "id": "openclaw-skills",
+      "title": "Skills",
+      "publisher": "OpenClaw Docs",
+      "date": "2026",
+      "url": "https://docs.openclaw.ai/tools/skills"
+    },
+    {
+      "id": "openclaw-soul-template",
+      "title": "SOUL.md Template",
+      "publisher": "OpenClaw Docs",
+      "date": "2026",
+      "url": "https://docs.openclaw.ai/reference/templates/SOUL"
+    },
+    {
+      "id": "openclaw-soul-guide",
+      "title": "Soul",
+      "publisher": "OpenClaw Docs",
+      "date": "2026",
+      "url": "https://docs.openclaw.ai/concepts/soul"
+    },
+    {
+      "id": "openclaw-clawhub",
+      "title": "ClawHub",
+      "publisher": "OpenClaw Docs",
+      "date": "2026",
+      "url": "https://docs.openclaw.ai/clawhub"
+    },
+    {
+      "id": "openclaw-clawhub-repo",
+      "title": "openclaw/clawhub",
+      "publisher": "GitHub",
+      "date": "2026",
+      "url": "https://github.com/openclaw/clawhub"
+    },
+    {
+      "id": "langchain-context-engineering",
+      "title": "Context engineering",
+      "publisher": "LangChain Docs",
+      "date": "2026",
+      "url": "https://docs.langchain.com/oss/python/langchain/context-engineering"
     },
     {
       "id": "stanford-ai-index-2026",

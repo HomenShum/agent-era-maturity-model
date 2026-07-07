@@ -47,8 +47,14 @@ digraph AgentEraHistory {
   ];
 
   standards [
-    label="2024-2025\nagent infrastructure\nMCP, AGENTS.md, AAIF,\ncontext engineering",
+    label="2024-2025\nagent infrastructure\nMCP, AGENTS.md, CLAUDE.md,\ncontext engineering",
     fillcolor="#ede9fe"
+  ];
+
+  artifacts [
+    label="2025-2026\nagent artifacts\nSKILL.md, SOUL.md, ClawHub,\nharness + loop engineering",
+    fillcolor="#e0e7ff",
+    color="#4338ca"
   ];
 
   horizon [
@@ -70,7 +76,7 @@ digraph AgentEraHistory {
     penwidth=2.4
   ];
 
-  foundation -> tools -> work -> standards -> horizon -> moment2027 -> moment2028;
+  foundation -> tools -> work -> standards -> artifacts -> horizon -> moment2027 -> moment2028;
   tools -> failures [style=dashed, color="#ef4444", label="viral counter-content"];
-  failures -> standards [style=dashed, color="#ef4444", label="forces control plane"];
+  failures -> artifacts [style=dashed, color="#ef4444", label="forces control plane"];
 }
