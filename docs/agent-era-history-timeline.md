@@ -54,6 +54,11 @@ Last reviewed: 2026-07-07.
 | Harness engineering | The scaffolding, sensors, tests, review flows, and repo knowledge that surround agents. | It lets teams increase autonomy without giving up legibility, taste, safety, and reviewability. | [OpenAI harness engineering](https://openai.com/index/harness-engineering/), [Martin Fowler](https://martinfowler.com/articles/harness-engineering.html) |
 | Loop engineering | Designing the recursive work loop: plan, act, observe, verify, revise, stop. | It makes "done" an engineered condition instead of a model vibe, and it exposes budget, latency, and verifier bottlenecks. | [Addy Osmani](https://addyosmani.com/blog/loop-engineering/), [LangChain](https://www.langchain.com/blog/the-art-of-loop-engineering) |
 
+For the deeper file-level catalog, see
+[`docs/agent-markdown-artifact-catalog.md`](agent-markdown-artifact-catalog.md)
+and
+[`data/agent-markdown-artifact-catalog.json`](../data/agent-markdown-artifact-catalog.json).
+
 ## The 2027 Moment
 
 The 2027 moment is the convergence of five trends:

@@ -1,0 +1,289 @@
+{
+  "name": "Agent Markdown Artifact Catalog",
+  "lastReviewed": "2026-07-07",
+  "scope": "Repo, workspace, user, and web-facing Markdown or Markdown-like artifacts used to steer AI coding agents and agentic developer tools.",
+  "artifacts": [
+    {
+      "family": "Universal repo instructions",
+      "files": ["AGENTS.md", "nested AGENTS.md", "agents.md"],
+      "nativeOrCompatibleReaders": ["OpenAI Codex", "GitHub Copilot coding agent", "Cursor", "Windsurf/Devin Desktop", "Zed", "Junie", "Qodo", "Factory", "OpenHands", "Roo Code", "Amp"],
+      "purpose": "Predictable project instructions for setup, tests, style, safety boundaries, and directory-scoped rules.",
+      "maturitySignal": "A shared root instruction file is the lowest-friction way to make agent onboarding reviewable.",
+      "sources": [
+        { "title": "AGENTS.md", "url": "https://agents.md/" },
+        { "title": "OpenAI Codex AGENTS.md", "url": "https://developers.openai.com/codex/guides/agents-md" },
+        { "title": "GitHub Copilot AGENTS.md support", "url": "https://github.blog/changelog/2025-08-28-copilot-coding-agent-now-supports-agents-md-custom-instructions/" },
+        { "title": "Zed Agent Instructions", "url": "https://zed.dev/docs/ai/instructions.html" }
+      ]
+    },
+    {
+      "family": "Legacy singular agent instructions",
+      "files": ["AGENT.md"],
+      "nativeOrCompatibleReaders": ["Amp legacy", "Zed", "Roo Code"],
+      "purpose": "Early single-file project guidance for agentic coding tools; many readers now prefer AGENTS.md.",
+      "maturitySignal": "Migration pressure toward AGENTS.md shows the ecosystem consolidating around portable instructions.",
+      "sources": [
+        { "title": "Amp AGENT.md", "url": "https://ampcode.com/news/AGENT.md" },
+        { "title": "AGENT.md RFC", "url": "https://github.com/agentmd/agent.md" },
+        { "title": "Roo Code loading order", "url": "https://docs.roocode.com/features/custom-instructions" }
+      ]
+    },
+    {
+      "family": "Claude project memory",
+      "files": ["CLAUDE.md"],
+      "nativeOrCompatibleReaders": ["Claude Code", "OpenHands", "Zed", "Windsurf/Devin import paths"],
+      "purpose": "Persistent Claude-specific project, user, local, or organization memory.",
+      "maturitySignal": "Useful for project memory, but vendor-specific unless paired with AGENTS.md.",
+      "sources": [
+        { "title": "Claude Code memory", "url": "https://docs.anthropic.com/en/docs/claude-code/memory" },
+        { "title": "OpenHands skills overview", "url": "https://docs.openhands.dev/overview/skills" },
+        { "title": "Zed Agent Instructions", "url": "https://zed.dev/docs/ai/instructions.html" }
+      ]
+    },
+    {
+      "family": "Claude commands and subagents",
+      "files": [".claude/commands/*.md", "~/.claude/commands/*.md", ".claude/agents/*.md", "~/.claude/agents/*.md"],
+      "nativeOrCompatibleReaders": ["Claude Code", "Claude Code SDK"],
+      "purpose": "Reusable slash commands and specialized subagents defined as Markdown files with optional frontmatter.",
+      "maturitySignal": "Moves repeated procedures and delegated roles out of chat and into versioned operational files.",
+      "sources": [
+        { "title": "Claude Code skills and commands", "url": "https://code.claude.com/docs/en/skills" },
+        { "title": "Claude Code SDK subagents", "url": "https://code.claude.com/docs/en/agent-sdk/subagents" },
+        { "title": "Claude Code SDK slash commands", "url": "https://code.claude.com/docs/en/agent-sdk/slash-commands" }
+      ]
+    },
+    {
+      "family": "Gemini context and memory",
+      "files": ["GEMINI.md"],
+      "nativeOrCompatibleReaders": ["Gemini CLI", "OpenHands", "Zed", "Junie/Antigravity-style workflows"],
+      "purpose": "Project-specific context, persona, coding style, and durable memory for Gemini-family agents.",
+      "maturitySignal": "Shows model-specific memory files converging on the same job as CLAUDE.md and AGENTS.md.",
+      "sources": [
+        { "title": "Gemini CLI GEMINI.md", "url": "https://geminicli.com/docs/cli/gemini-md/" },
+        { "title": "Gemini CLI memory files", "url": "https://geminicli.com/docs/tools/memory/" },
+        { "title": "Zed Agent Instructions", "url": "https://zed.dev/docs/ai/instructions.html" }
+      ]
+    },
+    {
+      "family": "GitHub Copilot repository instructions",
+      "files": [".github/copilot-instructions.md"],
+      "nativeOrCompatibleReaders": ["GitHub Copilot", "VS Code Copilot", "Visual Studio Copilot", "Zed compatibility"],
+      "purpose": "Repository-wide Copilot guidance for project context, build, test, validation, and coding conventions.",
+      "maturitySignal": "Makes agent behavior part of normal repo governance and review.",
+      "sources": [
+        { "title": "GitHub repository custom instructions", "url": "https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot" },
+        { "title": "VS Code custom instructions", "url": "https://code.visualstudio.com/docs/agent-customization/custom-instructions" },
+        { "title": "Visual Studio Copilot custom instructions", "url": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-chat-context?view=visualstudio" }
+      ]
+    },
+    {
+      "family": "VS Code instruction and prompt files",
+      "files": [".github/instructions/*.instructions.md", ".github/prompts/*.prompt.md"],
+      "nativeOrCompatibleReaders": ["VS Code Copilot", "GitHub Copilot"],
+      "purpose": "Glob-scoped instruction files and invokable prompt files for repeated development tasks.",
+      "maturitySignal": "Separates always-on policy from task-specific prompts, reducing context waste.",
+      "sources": [
+        { "title": "VS Code custom instructions", "url": "https://code.visualstudio.com/docs/agent-customization/custom-instructions" },
+        { "title": "VS Code prompt files", "url": "https://code.visualstudio.com/docs/agent-customization/prompt-files" },
+        { "title": "GitHub awesome-copilot instructions example", "url": "https://github.com/github/awesome-copilot/blob/main/docs/README.instructions.md" }
+      ]
+    },
+    {
+      "family": "Cursor rules",
+      "files": [".cursor/rules/*.mdc", ".cursorrules"],
+      "nativeOrCompatibleReaders": ["Cursor", "Zed compatibility", "Amp import/generation paths"],
+      "purpose": "Project, team, and user rules with modern MDC project-rule files and legacy root rules.",
+      "maturitySignal": "Early proof that codebases need scoped, versioned AI behavior rules.",
+      "sources": [
+        { "title": "Cursor Rules", "url": "https://cursor.com/docs/rules" },
+        { "title": "Zed Agent Instructions", "url": "https://zed.dev/docs/ai/instructions.html" },
+        { "title": "Amp AGENT.md import list", "url": "https://ampcode.com/news/AGENT.md" }
+      ]
+    },
+    {
+      "family": "Windsurf / Devin Desktop rules",
+      "files": [".devin/rules/*.md", ".windsurf/rules/*.md", ".windsurfrules", "global_rules.md", "/etc/devin/rules/*.md"],
+      "nativeOrCompatibleReaders": ["Windsurf", "Devin Desktop", "Cascade"],
+      "purpose": "Global, workspace, system, and directory-scoped Cascade rules, with AGENTS.md processed by the same engine.",
+      "maturitySignal": "Shows IDE rules moving from one hidden file to scoped, shareable rules and enterprise policy.",
+      "sources": [
+        { "title": "Windsurf Memories and Rules", "url": "https://docs.windsurf.com/windsurf/cascade/memories" },
+        { "title": "Windsurf AGENTS.md", "url": "https://docs.windsurf.com/windsurf/cascade/agents-md" },
+        { "title": "Windsurf workflows", "url": "https://docs.devin.ai/desktop/cascade/workflows" }
+      ]
+    },
+    {
+      "family": "Cline rules",
+      "files": [".clinerules/", ".clinerules", "global Cline rules", "~/.agents/AGENTS.md"],
+      "nativeOrCompatibleReaders": ["Cline"],
+      "purpose": "Persistent workspace and global instructions loaded into Cline conversations.",
+      "maturitySignal": "Instruction files are becoming team-shareable code artifacts, not local UI settings.",
+      "sources": [
+        { "title": "Cline Rules", "url": "https://docs.cline.bot/customization/cline-rules" },
+        { "title": "Cline rules blog", "url": "https://cline.bot/blog/clinerules-version-controlled-shareable-and-ai-editable-instructions" }
+      ]
+    },
+    {
+      "family": "Roo Code rules and modes",
+      "files": [".roo/rules/*.md", ".roo/rules-{modeSlug}/*.md", ".roorules", ".roorules-{modeSlug}", ".roomodes"],
+      "nativeOrCompatibleReaders": ["Roo Code"],
+      "purpose": "Workspace, global, and mode-specific rules plus project custom mode definitions.",
+      "maturitySignal": "Mode-specific rules make tool authority and context conditional on the kind of work being delegated.",
+      "sources": [
+        { "title": "Roo custom instructions", "url": "https://docs.roocode.com/features/custom-instructions" },
+        { "title": "Roo custom modes", "url": "https://docs.roocode.com/features/custom-modes" },
+        { "title": "Roo skills", "url": "https://docs.roocode.com/features/skills" }
+      ]
+    },
+    {
+      "family": "Kilo Code rules",
+      "files": [".kilocode/rules/", "kilo.jsonc instructions"],
+      "nativeOrCompatibleReaders": ["Kilo Code"],
+      "purpose": "Project and global rules, with legacy Markdown rule directory compatibility.",
+      "maturitySignal": "Migration from ad hoc Markdown folders into explicit config shows the next stage of instruction governance.",
+      "sources": [
+        { "title": "Kilo Code custom rules", "url": "https://kilo.ai/docs/customize/custom-rules" },
+        { "title": "Kilo custom rules blog", "url": "https://blog.kilo.ai/p/extending-kilo-code-ai-with-custom" }
+      ]
+    },
+    {
+      "family": "Continue rules and prompts",
+      "files": [".continue/rules/*.md", ".continue/prompts/*.md"],
+      "nativeOrCompatibleReaders": ["Continue"],
+      "purpose": "Markdown rules and invokable prompts used by an open-source coding agent across IDEs and CLI.",
+      "maturitySignal": "Separates standing policy from slash-command style reusable prompts.",
+      "sources": [
+        { "title": "Continue rules", "url": "https://docs.continue.dev/customize/rules" },
+        { "title": "Continue rules deep dive", "url": "https://docs.continue.dev/customize/deep-dives/rules" },
+        { "title": "Continue prompts", "url": "https://docs.continue.dev/customize/deep-dives/prompts" }
+      ]
+    },
+    {
+      "family": "Amazon Q Developer project rules",
+      "files": [".amazonq/rules/*.md"],
+      "nativeOrCompatibleReaders": ["Amazon Q Developer"],
+      "purpose": "Project rules stored as Markdown files for coding standards, patterns, security policies, and workflows.",
+      "maturitySignal": "Cloud-provider coding assistants are also converging on repo-local Markdown rules.",
+      "sources": [
+        { "title": "Amazon Q project rules", "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/context-project-rules.html" },
+        { "title": "Amazon Q third-party project rules", "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/third-party-context-project-rules.html" },
+        { "title": "AWS blog on Amazon Q rules", "url": "https://aws.amazon.com/blogs/devops/mastering-amazon-q-developer-with-rules/" }
+      ]
+    },
+    {
+      "family": "Kiro steering and specs",
+      "files": [".kiro/steering/*.md", "product.md", "tech.md", "structure.md", "requirements.md", "design.md", "tasks.md", "bugfix.md"],
+      "nativeOrCompatibleReaders": ["Kiro IDE", "Kiro CLI"],
+      "purpose": "Persistent steering files plus spec-driven development artifacts for requirements, architecture, and task execution.",
+      "maturitySignal": "Turns prompts into durable product/spec/source artifacts that agents must execute against.",
+      "sources": [
+        { "title": "Kiro steering", "url": "https://kiro.dev/docs/cli/steering/" },
+        { "title": "Kiro specs", "url": "https://kiro.dev/docs/specs/" },
+        { "title": "Kiro specs best practices", "url": "https://kiro.dev/docs/specs/best-practices/" }
+      ]
+    },
+    {
+      "family": "JetBrains Junie guidelines",
+      "files": [".junie/AGENTS.md", ".junie/guidelines.md", "AGENTS.md"],
+      "nativeOrCompatibleReaders": ["Junie"],
+      "purpose": "Persistent reusable guidelines and imported instructions for JetBrains coding agent workflows.",
+      "maturitySignal": "Shows vendor-specific guidelines being reconciled with AGENTS.md.",
+      "sources": [
+        { "title": "Junie guidelines and memory", "url": "https://junie.jetbrains.com/docs/guidelines-and-memory.html" },
+        { "title": "JetBrains Junie playbook", "url": "https://www.jetbrains.com/guide/ai/article/junie/" },
+        { "title": "Junie guidelines catalog", "url": "https://github.com/JetBrains/junie-guidelines" }
+      ]
+    },
+    {
+      "family": "Tabnine agent guidelines",
+      "files": [".tabnine/guidelines/*.md", "guidelines.md"],
+      "nativeOrCompatibleReaders": ["Tabnine Agents"],
+      "purpose": "Markdown guideline files for custom behaviors, workflow rules, system prompts, and team standards.",
+      "maturitySignal": "Enterprise coding assistants are exposing governance as Markdown and admin-level policy.",
+      "sources": [
+        { "title": "Tabnine Guidelines", "url": "https://docs.tabnine.com/main/getting-started/tabnine-agent/guidelines" }
+      ]
+    },
+    {
+      "family": "OpenHands microagents and repo context",
+      "files": [".openhands/microagents/*.md", ".openhands/microagents/repo.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md"],
+      "nativeOrCompatibleReaders": ["OpenHands"],
+      "purpose": "Repository agents, skills, and file-based specialized agents with YAML frontmatter and Markdown instructions.",
+      "maturitySignal": "Makes sub-agents and repository context explicit, versionable, and inspectable.",
+      "sources": [
+        { "title": "OpenHands file-based agents", "url": "https://docs.openhands.dev/sdk/guides/agent-file-based" },
+        { "title": "OpenHands skills overview", "url": "https://docs.openhands.dev/overview/skills" },
+        { "title": "OpenHands skills README", "url": "https://github.com/OpenHands/OpenHands/blob/main/skills/README.md" }
+      ]
+    },
+    {
+      "family": "Aider conventions",
+      "files": ["CONVENTIONS.md", "any read-only convention *.md file"],
+      "nativeOrCompatibleReaders": ["aider"],
+      "purpose": "Coding conventions and standing instructions loaded into aider as read-only context.",
+      "maturitySignal": "A simple precursor to AGENTS.md: natural-language policy loaded as static context.",
+      "sources": [
+        { "title": "Aider conventions docs", "url": "https://aider.chat/docs/usage/conventions.html" },
+        { "title": "Aider conventions repo", "url": "https://github.com/Aider-AI/conventions" }
+      ]
+    },
+    {
+      "family": "Agent Skills",
+      "files": ["SKILL.md", "skills/*/SKILL.md"],
+      "nativeOrCompatibleReaders": ["Claude Code", "OpenAI Codex", "VS Code Copilot", "GitHub Copilot CLI", "compatible agents"],
+      "purpose": "Portable capability packages with instructions, references, scripts, templates, and assets loaded on demand.",
+      "maturitySignal": "Moves from always-on instruction bloat to progressive disclosure and reusable capabilities.",
+      "sources": [
+        { "title": "Anthropic Agent Skills", "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" },
+        { "title": "OpenAI Codex Skills", "url": "https://developers.openai.com/codex/skills" },
+        { "title": "VS Code Agent Skills", "url": "https://code.visualstudio.com/docs/agent-customization/agent-skills" },
+        { "title": "Agent Skills standard", "url": "https://agentskills.io/home" }
+      ]
+    },
+    {
+      "family": "OpenClaw identity and marketplace artifacts",
+      "files": ["SOUL.md", "ClawHub skill/plugin packages"],
+      "nativeOrCompatibleReaders": ["OpenClaw"],
+      "purpose": "Persona, behavioral identity, installable skills, and skill/plugin distribution.",
+      "maturitySignal": "Separates who an agent is from what capabilities it can load.",
+      "sources": [
+        { "title": "OpenClaw SOUL.md template", "url": "https://docs.openclaw.ai/reference/templates/SOUL" },
+        { "title": "OpenClaw Soul", "url": "https://docs.openclaw.ai/concepts/soul" },
+        { "title": "OpenClaw ClawHub", "url": "https://docs.openclaw.ai/clawhub" }
+      ]
+    },
+    {
+      "family": "AI-readable documentation",
+      "files": ["/llms.txt", "/llms-full.txt", "*.md documentation exports"],
+      "nativeOrCompatibleReaders": ["Web agents", "coding agents", "RAG/MCP doc tools"],
+      "purpose": "Markdown indexes and full-documentation bundles for agents to find canonical docs without scraping page chrome.",
+      "maturitySignal": "Documentation becomes an agent interface, not just a human website.",
+      "sources": [
+        { "title": "llms.txt proposal", "url": "https://llmstxt.org/" },
+        { "title": "Answer.AI llms.txt", "url": "https://www.answer.ai/posts/2024-09-03-llmstxt.html" },
+        { "title": "Mintlify llms.txt docs", "url": "https://www.mintlify.com/docs/ai/llmstxt" },
+        { "title": "X llms.txt docs", "url": "https://docs.x.com/tools/llms-txt" }
+      ]
+    },
+    {
+      "family": "Install and setup instructions for agents",
+      "files": ["install.md"],
+      "nativeOrCompatibleReaders": ["Proposed standard", "agent runners"],
+      "purpose": "Task-oriented Markdown that tells agents exactly how software should be installed.",
+      "maturitySignal": "Converts fragile web search setup into explicit, executable installation context.",
+      "sources": [
+        { "title": "Mintlify install.md proposal", "url": "https://github.com/mintlify/install-md" }
+      ]
+    },
+    {
+      "family": "Compatibility aggregators",
+      "files": [".rules", ".cursorrules", ".windsurfrules", ".clinerules", ".github/copilot-instructions.md", "AGENT.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md"],
+      "nativeOrCompatibleReaders": ["Zed Agent"],
+      "purpose": "A single agent reads many competing instruction file conventions in priority order.",
+      "maturitySignal": "Compatibility layers are a sign that the ecosystem has too many competing instruction files and needs convergence.",
+      "sources": [
+        { "title": "Zed Agent Instructions", "url": "https://zed.dev/docs/ai/instructions.html" }
+      ]
+    }
+  ]
+}

@@ -83,6 +83,33 @@ Last reviewed: 2026-07-07.
 | Harness engineering | The scaffolding, sensors, tests, review flows, and repo knowledge that surround agents. | It lets teams increase autonomy without giving up legibility, taste, safety, and reviewability. | [OpenAI harness engineering](https://openai.com/index/harness-engineering/), [Martin Fowler](https://martinfowler.com/articles/harness-engineering.html) |
 | Loop engineering | Designing the recursive work loop: plan, act, observe, verify, revise, stop. | It makes "done" an engineered condition instead of a model vibe, and it exposes budget, latency, and verifier bottlenecks. | [Addy Osmani](https://addyosmani.com/blog/loop-engineering/), [LangChain](https://www.langchain.com/blog/the-art-of-loop-engineering) |
 
+### Agent Markdown Artifact Catalog
+
+The ecosystem has more than one instruction file. The mature pattern is to keep
+portable truth in `AGENTS.md`, then use vendor-specific files as adapters or
+specialized capability packages.
+
+| Family | Files | Native or compatible readers | Why it matters | Sources |
+|---|---|---|---|---|
+| Universal repo instructions | `AGENTS.md`, nested `AGENTS.md`, `agents.md` | Codex, Copilot coding agent, Cursor, Windsurf/Devin, Zed, Junie, Qodo, Factory, OpenHands, Roo, Amp | Shared setup/test/style/safety instructions become reviewable repo state. | [AGENTS.md](https://agents.md/), [OpenAI](https://developers.openai.com/codex/guides/agents-md), [GitHub](https://github.blog/changelog/2025-08-28-copilot-coding-agent-now-supports-agents-md-custom-instructions/), [Zed](https://zed.dev/docs/ai/instructions.html) |
+| Legacy singular instructions | `AGENT.md` | Amp legacy, Zed, Roo | Shows the migration from singular `AGENT.md` toward plural `AGENTS.md`. | [Amp](https://ampcode.com/news/AGENT.md), [AGENT.md RFC](https://github.com/agentmd/agent.md), [Roo](https://docs.roocode.com/features/custom-instructions) |
+| Vendor memory files | `CLAUDE.md`, `GEMINI.md` | Claude Code, Gemini CLI, OpenHands, Zed | Model-specific persistent project memory. | [Claude](https://docs.anthropic.com/en/docs/claude-code/memory), [Gemini](https://geminicli.com/docs/cli/gemini-md/), [OpenHands](https://docs.openhands.dev/overview/skills), [Zed](https://zed.dev/docs/ai/instructions.html) |
+| Claude commands and subagents | `.claude/commands/*.md`, `.claude/agents/*.md` | Claude Code, Claude Code SDK | Repeated procedures and worker roles become versioned operational files. | [skills/commands](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [slash commands](https://code.claude.com/docs/en/agent-sdk/slash-commands) |
+| Copilot / VS Code instructions | `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`, `.github/prompts/*.prompt.md` | GitHub Copilot, VS Code, Visual Studio, Zed | Separates repo-wide policy from glob-scoped instructions and invokable prompts. | [GitHub](https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot), [VS Code instructions](https://code.visualstudio.com/docs/agent-customization/custom-instructions), [prompt files](https://code.visualstudio.com/docs/agent-customization/prompt-files) |
+| Cursor rules | `.cursor/rules/*.mdc`, `.cursorrules` | Cursor, Zed, Amp import paths | Early scoped project-rule system for AI IDEs. | [Cursor](https://cursor.com/docs/rules), [Zed](https://zed.dev/docs/ai/instructions.html), [Amp](https://ampcode.com/news/AGENT.md) |
+| Windsurf / Devin rules | `.devin/rules/*.md`, `.windsurf/rules/*.md`, `.windsurfrules`, `global_rules.md`, `/etc/devin/rules/*.md` | Windsurf, Devin Desktop, Cascade | Rules become global, workspace, enterprise, and directory-scoped policy. | [rules](https://docs.windsurf.com/windsurf/cascade/memories), [AGENTS.md](https://docs.windsurf.com/windsurf/cascade/agents-md), [workflows](https://docs.devin.ai/desktop/cascade/workflows) |
+| Cline / Roo / Kilo rule families | `.clinerules/`, `.clinerules`, `.roo/rules/*.md`, `.roo/rules-{modeSlug}/*.md`, `.roorules`, `.kilocode/rules/` | Cline, Roo Code, Kilo Code | Local agent tools expose team rules, mode rules, and legacy rule compatibility. | [Cline](https://docs.cline.bot/customization/cline-rules), [Roo](https://docs.roocode.com/features/custom-instructions), [Kilo](https://kilo.ai/docs/customize/custom-rules) |
+| Continue / Amazon Q / Tabnine rules | `.continue/rules/*.md`, `.continue/prompts/*.md`, `.amazonq/rules/*.md`, `.tabnine/guidelines/*.md` | Continue, Amazon Q Developer, Tabnine Agents | Open-source, cloud-provider, and enterprise agents all converge on Markdown policy files. | [Continue](https://docs.continue.dev/customize/rules), [Amazon Q](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/context-project-rules.html), [Tabnine](https://docs.tabnine.com/main/getting-started/tabnine-agent/guidelines) |
+| Kiro / Junie spec artifacts | `.kiro/steering/*.md`, `requirements.md`, `design.md`, `tasks.md`, `bugfix.md`, `.junie/AGENTS.md`, `.junie/guidelines.md` | Kiro IDE/CLI, Junie | Prompts become durable product, design, task, and steering artifacts. | [Kiro steering](https://kiro.dev/docs/cli/steering/), [Kiro specs](https://kiro.dev/docs/specs/), [Junie](https://junie.jetbrains.com/docs/guidelines-and-memory.html) |
+| OpenHands / Aider repo context | `.openhands/microagents/*.md`, `.openhands/microagents/repo.md`, `CONVENTIONS.md` | OpenHands, aider | Repository context, microagents, and conventions become explicit files. | [OpenHands](https://docs.openhands.dev/sdk/guides/agent-file-based), [OpenHands skills](https://docs.openhands.dev/overview/skills), [aider](https://aider.chat/docs/usage/conventions.html) |
+| Skills and identity | `SKILL.md`, `SOUL.md`, ClawHub packages | Claude Code, Codex, VS Code Copilot, OpenClaw, compatible agents | Capabilities and persona separate from project instructions. | [Anthropic Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), [OpenAI Skills](https://developers.openai.com/codex/skills), [VS Code Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills), [OpenClaw](https://docs.openclaw.ai/reference/templates/SOUL) |
+| Agent-readable documentation | `/llms.txt`, `/llms-full.txt`, Markdown docs exports, `install.md` | Web agents, coding agents, RAG/MCP doc tools | Public docs and setup instructions become agent-facing interfaces. | [llms.txt](https://llmstxt.org/), [Answer.AI](https://www.answer.ai/posts/2024-09-03-llmstxt.html), [Mintlify llms.txt](https://www.mintlify.com/docs/ai/llmstxt), [install.md](https://github.com/mintlify/install-md) |
+
+Full machine-readable catalog:
+[`data/agent-markdown-artifact-catalog.json`](data/agent-markdown-artifact-catalog.json).
+Standalone digest:
+[`docs/agent-markdown-artifact-catalog.md`](docs/agent-markdown-artifact-catalog.md).
+
 ### The 2027 Moment
 
 The 2027 moment is the convergence of five trends:
@@ -202,6 +229,7 @@ The diagrams are the readable layer. The JSON is the source of truth.
 | [`rubric/assessment-schema.json`](rubric/assessment-schema.json) | JSON Schema for a maturity assessment |
 | [`examples/room-os-assessment.json`](examples/room-os-assessment.json) | Example assessment for [Room OS](https://github.com/HomenShum/room-os) |
 | [`data/agent-era-history-timeline.json`](data/agent-era-history-timeline.json) | Source-backed agent-era history, news, and projection ledger |
+| [`data/agent-markdown-artifact-catalog.json`](data/agent-markdown-artifact-catalog.json) | Catalog of agent-facing Markdown, rules, skills, memory, and spec artifacts |
 
 Minimal assessment shape:
 

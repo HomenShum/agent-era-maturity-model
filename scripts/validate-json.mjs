@@ -4,7 +4,8 @@ const files = [
   "rubric/agent-era-maturity-rubric.json",
   "rubric/assessment-schema.json",
   "examples/room-os-assessment.json",
-  "data/agent-era-history-timeline.json"
+  "data/agent-era-history-timeline.json",
+  "data/agent-markdown-artifact-catalog.json"
 ];
 
 for (const file of files) {
