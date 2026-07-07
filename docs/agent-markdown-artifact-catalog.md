@@ -32,6 +32,7 @@ Last reviewed: 2026-07-07.
 | OpenClaw identity and marketplace artifacts | `SOUL.md`, ClawHub skill/plugin packages | OpenClaw | Separates agent identity/persona from capabilities. | [SOUL template](https://docs.openclaw.ai/reference/templates/SOUL), [Soul](https://docs.openclaw.ai/concepts/soul), [ClawHub](https://docs.openclaw.ai/clawhub) |
 | AI-readable documentation | `/llms.txt`, `/llms-full.txt`, Markdown docs exports | Web agents, coding agents, RAG/MCP doc tools | Documentation becomes an agent interface rather than a human-only site. | [llms.txt](https://llmstxt.org/), [Answer.AI](https://www.answer.ai/posts/2024-09-03-llmstxt.html), [Mintlify](https://www.mintlify.com/docs/ai/llmstxt), [X docs](https://docs.x.com/tools/llms-txt) |
 | Install and setup instructions for agents | `install.md` | Proposed standard, agent runners | Converts fragile web-search setup into explicit install context. | [Mintlify install.md](https://github.com/mintlify/install-md) |
+| Lifecycle hooks and policy-as-code | `.codex/hooks.json`, `.codex/config.toml`, `.github/hooks/*.json`, `.claude/settings.json`, `.claude/settings.local.json`, `.opencode/plugins/*.ts` | Codex, Claude Code, VS Code Copilot, OpenCode | Deterministic handlers run at prompt, tool, subagent, stop, and compaction lifecycle events; this is the enforcement layer around instructions. | [Codex hooks](https://developers.openai.com/codex/hooks), [Claude hooks](https://code.claude.com/docs/en/hooks), [VS Code hooks](https://code.visualstudio.com/docs/agent-customization/hooks), [OpenCode plugins](https://opencode.ai/docs/plugins/) |
 | Compatibility aggregators | `.rules`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Zed Agent | Compatibility layers prove the ecosystem has too many competing instruction files. | [Zed](https://zed.dev/docs/ai/instructions.html) |
 
 ## Practical Read
@@ -45,5 +46,8 @@ multiple agents. Keep vendor-specific files as adapters:
   `.tabnine/guidelines/` when a team standardizes on those tools.
 - `SKILL.md` when the agent needs reusable capabilities loaded on demand.
 - `SOUL.md` when the agent has a persistent identity or persona.
+- Hooks when the repo needs deterministic enforcement: block dangerous commands,
+  run validators after edits, save audit logs, inject context, or force the loop
+  to continue when stop criteria have not passed.
 - `llms.txt` / `llms-full.txt` when the artifact is a public documentation
   surface for external agents.

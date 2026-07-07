@@ -276,6 +276,19 @@
       ]
     },
     {
+      "family": "Lifecycle hooks and policy-as-code",
+      "files": [".codex/hooks.json", ".codex/config.toml [hooks]", ".github/hooks/*.json", ".claude/settings.json", ".claude/settings.local.json", ".opencode/plugins/*.ts"],
+      "nativeOrCompatibleReaders": ["OpenAI Codex", "Claude Code", "VS Code Copilot", "OpenCode"],
+      "purpose": "Deterministic scripts, commands, HTTP handlers, MCP tools, prompt hooks, or plugin handlers that run at lifecycle events such as UserPromptSubmit, PreToolUse, PostToolUse, PermissionRequest, Stop, SubagentStart, SubagentStop, and compaction.",
+      "maturitySignal": "Moves policy from probabilistic instruction-following into enforced harness behavior: block risky actions, run validators, format code, log/audit work, inject context, or force continuation when stop criteria fail.",
+      "sources": [
+        { "title": "OpenAI Codex hooks", "url": "https://developers.openai.com/codex/hooks" },
+        { "title": "Claude Code hooks", "url": "https://code.claude.com/docs/en/hooks" },
+        { "title": "VS Code Agent hooks", "url": "https://code.visualstudio.com/docs/agent-customization/hooks" },
+        { "title": "OpenCode plugins and events", "url": "https://opencode.ai/docs/plugins/" }
+      ]
+    },
+    {
       "family": "Compatibility aggregators",
       "files": [".rules", ".cursorrules", ".windsurfrules", ".clinerules", ".github/copilot-instructions.md", "AGENT.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md"],
       "nativeOrCompatibleReaders": ["Zed Agent"],
