@@ -1,0 +1,50 @@
+direction: right
+
+classes: {
+  context: {
+    style.fill: "#10283d"
+    style.stroke: "#49b6ff"
+    style.font-color: "#f8fafc"
+  }
+  harness: {
+    style.fill: "#132b21"
+    style.stroke: "#36d399"
+    style.font-color: "#f8fafc"
+  }
+  loop: {
+    style.fill: "#302514"
+    style.stroke: "#f4b64a"
+    style.font-color: "#f8fafc"
+  }
+  risk: {
+    style.fill: "#31171b"
+    style.stroke: "#ff6b6b"
+    style.font-color: "#f8fafc"
+  }
+}
+
+context: "Context engineering\nright facts, right tools,\nright memory window" {
+  class: context
+}
+
+harness: "Harness engineering\nschemas, evals, traces,\nretries, sandboxes" {
+  class: harness
+}
+
+loop: "Loop engineering\nplan, act, observe,\nlearn, continue" {
+  class: loop
+}
+
+control: "Control plane\nbudget, policy, state,\nrollback, audit" {
+  class: harness
+}
+
+failure: "Failure receipts\nfake done, stale state,\nunsafe writes, runaway cost" {
+  class: risk
+}
+
+context -> harness: "makes work legible"
+harness -> loop: "makes work repeatable"
+loop -> control: "makes work governable"
+failure -> control: "sets product requirements"
+control -> context: "feeds better context"

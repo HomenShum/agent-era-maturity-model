@@ -1,0 +1,12 @@
+import { readFileSync } from "node:fs";
+
+const files = [
+  "rubric/agent-era-maturity-rubric.json",
+  "rubric/assessment-schema.json",
+  "examples/room-os-assessment.json"
+];
+
+for (const file of files) {
+  JSON.parse(readFileSync(file, "utf8"));
+  console.log(`valid ${file}`);
+}

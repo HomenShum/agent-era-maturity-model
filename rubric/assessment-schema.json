@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HomenShum/agent-era-maturity-model/rubric/assessment-schema.json",
+  "title": "Agent Era Maturity Assessment",
+  "type": "object",
+  "required": ["target", "assessedAt", "overallLevel", "dimensionScores", "evidence", "upgradePath"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "required": ["name", "repo", "appType"],
+      "properties": {
+        "name": { "type": "string" },
+        "repo": { "type": "string" },
+        "appType": { "type": "string" }
+      }
+    },
+    "assessedAt": { "type": "string" },
+    "overallLevel": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3", "L4", "L5"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dimensionScores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["score", "rationale"],
+        "properties": {
+          "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "rationale": { "type": "string" },
+          "receipts": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "pathOrUrl", "whyItMatters"],
+        "properties": {
+          "kind": { "type": "string" },
+          "pathOrUrl": { "type": "string" },
+          "whyItMatters": { "type": "string" }
+        }
+      }
+    },
+    "upgradePath": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["priority", "gap", "nextBuild"],
+        "properties": {
+          "priority": { "type": "integer", "minimum": 1 },
+          "gap": { "type": "string" },
+          "nextBuild": { "type": "string" }
+        }
+      }
+    }
+  }
+}

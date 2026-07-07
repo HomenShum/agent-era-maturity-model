@@ -1,0 +1,27 @@
+{
+  "name": "agent-era-maturity-model",
+  "version": "0.1.0",
+  "description": "A practical maturity model for judging whether an app or codebase is ready for the agent era.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HomenShum/agent-era-maturity-model"
+  },
+  "scripts": {
+    "render:diagrams": "node scripts/render-kroki.mjs",
+    "validate": "node scripts/validate-json.mjs",
+    "check": "npm run validate && npm run render:diagrams"
+  },
+  "keywords": [
+    "agents",
+    "ai-agents",
+    "agent-os",
+    "context-engineering",
+    "harness-engineering",
+    "loop-engineering",
+    "maturity-model",
+    "kroki",
+    "rubric"
+  ]
+}

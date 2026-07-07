@@ -1,0 +1,42 @@
+@startuml
+!theme cerulean-outline
+skinparam backgroundColor #0b1020
+skinparam defaultFontColor #eef2ff
+skinparam rectangle {
+  BackgroundColor #111827
+  BorderColor #64748b
+  FontColor #eef2ff
+}
+skinparam database {
+  BackgroundColor #172554
+  BorderColor #60a5fa
+  FontColor #eef2ff
+}
+skinparam component {
+  BackgroundColor #022c22
+  BorderColor #34d399
+  FontColor #eef2ff
+}
+
+title Agent-era control plane stack
+
+rectangle "Human intent\nvoice, text, approvals" as human
+rectangle "Intent router\nclassify, clarify, retarget" as router
+component "Room reducer\nfloor, turn, task, done" as reducer
+database "Durable state\nrooms, goals, traces, artifacts" as state
+component "Worker harness\nresearch, code, eval, browser, tools" as workers
+rectangle "Policy layer\nbudgets, permissions, scopes" as policy
+rectangle "Observability\ntrace, replay, cost, latency, evals" as observe
+rectangle "External world\ndata, APIs, repos, deploys" as world
+
+human --> router
+router --> reducer
+reducer --> state
+state --> workers
+policy --> router
+policy --> workers
+workers --> world
+workers --> state
+state --> observe
+observe --> human
+@enduml

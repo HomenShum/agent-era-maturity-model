@@ -1,0 +1,36 @@
+digraph G {
+  graph [
+    bgcolor="#0b1020",
+    rankdir=LR,
+    pad=0.25,
+    nodesep=0.45,
+    ranksep=0.45
+  ];
+  node [
+    shape=rect,
+    style="rounded,filled",
+    fontcolor="#f8fafc",
+    fontname="Inter",
+    penwidth=2,
+    margin="0.18,0.12"
+  ];
+  edge [
+    color="#94a3b8",
+    fontcolor="#cbd5e1",
+    fontname="Inter",
+    penwidth=1.4
+  ];
+
+  L0 [label="L0\nPrompt Wrapper\nanswers, no agency", fillcolor="#3b1016", color="#fb7185"];
+  L1 [label="L1\nTool User\ncalls APIs on request", fillcolor="#3b2410", color="#f59e0b"];
+  L2 [label="L2\nWorkflow Agent\nfinishes bounded tasks", fillcolor="#33280d", color="#facc15"];
+  L3 [label="L3\nStateful Workroom\nshared state and steering", fillcolor="#102f2b", color="#2dd4bf"];
+  L4 [label="L4\nAgent OS\ngoals, workers, policy, artifacts", fillcolor="#13264a", color="#60a5fa"];
+  L5 [label="L5\nGoverned Organization\naudited agent labor", fillcolor="#25124a", color="#a78bfa"];
+
+  L0 -> L1 [label="tools"];
+  L1 -> L2 [label="plans"];
+  L2 -> L3 [label="durable state"];
+  L3 -> L4 [label="parallel work"];
+  L4 -> L5 [label="governance"];
+}

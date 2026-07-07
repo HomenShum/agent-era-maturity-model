@@ -1,0 +1,142 @@
+{
+  "name": "Agent Era Maturity Model",
+  "version": "0.1.0",
+  "scoreScale": {
+    "min": 0,
+    "max": 5,
+    "meaning": {
+      "0": "absent or purely manual",
+      "1": "prototype or prompt-only",
+      "2": "bounded workflow",
+      "3": "durable shared state",
+      "4": "agent operating system",
+      "5": "governed agent organization"
+    }
+  },
+  "levels": [
+    {
+      "id": "L0",
+      "name": "Prompt Wrapper",
+      "summary": "The app asks a model for answers but does not own work.",
+      "signal": "Useful chat output, little durable state, no real tool authority.",
+      "failureMode": "The model says plausible things but cannot prove progress."
+    },
+    {
+      "id": "L1",
+      "name": "Tool User",
+      "summary": "The app lets the model call tools on request.",
+      "signal": "Function calling or API calls exist, but the user still supervises every step.",
+      "failureMode": "Tool calls are useful but brittle, under-audited, or unsafe."
+    },
+    {
+      "id": "L2",
+      "name": "Workflow Agent",
+      "summary": "The app can complete bounded tasks end to end.",
+      "signal": "Planner, tool use, retries, and output validation exist for a known workflow.",
+      "failureMode": "It works in the happy path but fails when goals change mid-run."
+    },
+    {
+      "id": "L3",
+      "name": "Stateful Workroom",
+      "summary": "Humans and agents share durable room state.",
+      "signal": "Goals, floor, task state, human steering, traces, and done conditions are inspectable.",
+      "failureMode": "The room can coordinate one workstream but cannot govern agent fleets."
+    },
+    {
+      "id": "L4",
+      "name": "Agent OS",
+      "summary": "The app governs parallel agent work with policy and artifacts.",
+      "signal": "Goal graph, task queue, workers, budgets, artifacts, context, traces, and evaluation loops are first-class.",
+      "failureMode": "The system can run agent work but still needs organizational governance and external accountability."
+    },
+    {
+      "id": "L5",
+      "name": "Governed Agent Organization",
+      "summary": "Agent labor is accountable, auditable, and institution-ready.",
+      "signal": "Permissions, incident response, compliance, rollback, procurement, and audit controls are embedded.",
+      "failureMode": "The bottleneck moves from product engineering to legal, organizational, and societal governance."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "goal_ownership",
+      "name": "Goal Ownership",
+      "question": "Can the system hold, update, split, and complete goals without losing the user's actual intent?",
+      "evidence": ["goal graph", "retarget logs", "completion criteria", "stale-goal tests"]
+    },
+    {
+      "id": "state_memory",
+      "name": "State And Memory",
+      "question": "Is progress represented as durable state instead of inferred from prose?",
+      "evidence": ["room state JSON", "database schema", "state reducer", "bounded memory policy"]
+    },
+    {
+      "id": "tool_authority",
+      "name": "Tool Authority",
+      "question": "Are tool actions typed, permissioned, replayable, and scoped?",
+      "evidence": ["tool schemas", "permission checks", "sandbox logs", "write-action approvals"]
+    },
+    {
+      "id": "context_engineering",
+      "name": "Context Engineering",
+      "question": "Does the system assemble the right facts, memories, files, policies, and tool affordances for each step?",
+      "evidence": ["context bundle", "retrieval traces", "prompt/runtime contracts", "context freshness tests"]
+    },
+    {
+      "id": "harness_engineering",
+      "name": "Harness Engineering",
+      "question": "Are model calls wrapped with schemas, validators, retries, evals, and failure handling?",
+      "evidence": ["structured outputs", "eval harness", "retry policy", "golden traces"]
+    },
+    {
+      "id": "loop_engineering",
+      "name": "Loop Engineering",
+      "question": "Can the agent plan, act, observe, revise, and continue without runaway loops?",
+      "evidence": ["scheduler", "turn caps", "loop-risk detector", "pause/resume tests"]
+    },
+    {
+      "id": "human_steering",
+      "name": "Human Steering",
+      "question": "Can a human interrupt, retarget, constrain, approve, or cancel work mid-run?",
+      "evidence": ["interrupt parser", "approval gates", "cancellation tokens", "mid-turn revalidation"]
+    },
+    {
+      "id": "observability_audit",
+      "name": "Observability And Audit",
+      "question": "Can a reviewer reconstruct what happened from traces, state, inputs, outputs, and costs?",
+      "evidence": ["trace timeline", "raw JSON snapshots", "provenance badges", "artifact ledger"]
+    },
+    {
+      "id": "cost_latency",
+      "name": "Cost And Latency Governance",
+      "question": "Does the app expose expected and observed cost/latency before work expands?",
+      "evidence": ["budget policy", "model routing table", "token/cost logs", "latency SLOs"]
+    },
+    {
+      "id": "security_permissions",
+      "name": "Security And Permissions",
+      "question": "Can the app prevent unsafe writes, secret leaks, prompt injection, and privilege escalation?",
+      "evidence": ["secret boundaries", "capability scopes", "audit approvals", "red-team tests"]
+    },
+    {
+      "id": "parallel_delegation",
+      "name": "Parallel Delegation",
+      "question": "Can the system split work across agents or workers while preserving coordination and accountability?",
+      "evidence": ["worker queue", "fan-out/fan-in traces", "artifact ownership", "worker budgets"]
+    },
+    {
+      "id": "deployment_reliability",
+      "name": "Deployment Reliability",
+      "question": "Does the agent system survive real deployment constraints: retries, stale commits, concurrency, storage, and mobile clients?",
+      "evidence": ["prod traces", "load tests", "race-condition tests", "durable scheduler"]
+    }
+  ],
+  "maturityRules": {
+    "L0": "No more than two dimensions above score 1, and state_memory below 2.",
+    "L1": "At least tool_authority score 2, but goal_ownership or state_memory below 3.",
+    "L2": "At least six dimensions score 2 or higher, but human_steering or observability_audit below 3.",
+    "L3": "goal_ownership, state_memory, human_steering, and observability_audit all score at least 3.",
+    "L4": "parallel_delegation, cost_latency, harness_engineering, and loop_engineering all score at least 4.",
+    "L5": "security_permissions, deployment_reliability, observability_audit, and cost_latency all score 5 with organizational evidence."
+  }
+}

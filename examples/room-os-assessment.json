@@ -1,0 +1,106 @@
+{
+  "target": {
+    "name": "Room OS",
+    "repo": "https://github.com/HomenShum/room-os",
+    "appType": "live multi-agent room"
+  },
+  "assessedAt": "2026-07-07",
+  "overallLevel": "L4",
+  "confidence": 0.82,
+  "dimensionScores": {
+    "goal_ownership": {
+      "score": 4,
+      "rationale": "V3 exposes a goal graph and retargeted foreground reducer state.",
+      "receipts": ["V3 agentOsState.goalGraph", "intent_interpreted traces"]
+    },
+    "state_memory": {
+      "score": 4,
+      "rationale": "Room state, task state, traces, workers, artifacts, and world beliefs are inspectable.",
+      "receipts": ["room-os-v3-state.json", "Convex room ledger"]
+    },
+    "tool_authority": {
+      "score": 3,
+      "rationale": "Workers are typed and policy-gated, but external action permissions remain intentionally disabled.",
+      "receipts": ["policy.permissionExternalActions=false"]
+    },
+    "context_engineering": {
+      "score": 4,
+      "rationale": "V3 workers produce context, plans, research, and world beliefs for active goals.",
+      "receipts": ["worker artifacts", "world.beliefs"]
+    },
+    "harness_engineering": {
+      "score": 4,
+      "rationale": "The steering layer uses typed intent, reducer guards, parity tests, stale-commit checks, and bounded traces.",
+      "receipts": ["live steering tests", "trace payloads"]
+    },
+    "loop_engineering": {
+      "score": 4,
+      "rationale": "The room owns scheduling, turn caps, loop risk, pause/resume, and done guards.",
+      "receipts": ["scheduler_selected traces", "per-run caps"]
+    },
+    "human_steering": {
+      "score": 4,
+      "rationale": "Users can retarget and constrain live work while the reducer preserves state.",
+      "receipts": ["human steer trace", "intent router"]
+    },
+    "observability_audit": {
+      "score": 5,
+      "rationale": "The live proof exposes state JSON, traces, artifacts, costs, latency, and version-specific receipts.",
+      "receipts": ["feature-proof-studio assets", "raw JSON state snapshots"]
+    },
+    "cost_latency": {
+      "score": 4,
+      "rationale": "V3 shows expected model call cost, expected batch cost, remaining worker budget, and observed worker latency.",
+      "receipts": ["agentOsState.controlPlane.costLatency"]
+    },
+    "security_permissions": {
+      "score": 3,
+      "rationale": "Policy exists, external actions are disabled, but broader enterprise permissioning is not yet the core product.",
+      "receipts": ["policy object", "external actions disabled"]
+    },
+    "parallel_delegation": {
+      "score": 4,
+      "rationale": "V3 schedules research and execution workers per goal with a worker budget.",
+      "receipts": ["workers array", "taskQueue array"]
+    },
+    "deployment_reliability": {
+      "score": 4,
+      "rationale": "The hosted version runs on Vercel and Convex with reactive subscriptions and durable scheduler hops.",
+      "receipts": ["production URL", "Convex deployment", "live proof"]
+    }
+  },
+  "evidence": [
+    {
+      "kind": "state-json",
+      "pathOrUrl": "https://raw.githubusercontent.com/HomenShum/feature-proof-studio/main/assets/room-os-v3-state.json",
+      "whyItMatters": "Shows the full V3 control plane, not just a screenshot crop."
+    },
+    {
+      "kind": "live-app",
+      "pathOrUrl": "https://room-os-live.vercel.app",
+      "whyItMatters": "Proves the system is deployed and testable from real devices."
+    },
+    {
+      "kind": "repo",
+      "pathOrUrl": "https://github.com/HomenShum/room-os",
+      "whyItMatters": "Contains implementation, tests, docs, and README proof."
+    }
+  ],
+  "upgradePath": [
+    {
+      "priority": 1,
+      "gap": "External actions are intentionally disabled.",
+      "nextBuild": "Add scoped approval workflows for write-capable tools."
+    },
+    {
+      "priority": 2,
+      "gap": "Organizational governance is not yet first-class.",
+      "nextBuild": "Add role policy, incident review, and organization-level audit exports."
+    },
+    {
+      "priority": 3,
+      "gap": "Maturity scoring is currently manual.",
+      "nextBuild": "Build an automated repo scanner that emits this assessment JSON."
+    }
+  ]
+}

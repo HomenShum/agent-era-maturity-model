@@ -1,0 +1,47 @@
+digraph G {
+  graph [
+    bgcolor="#0b1020",
+    rankdir=LR,
+    pad=0.35,
+    nodesep=0.55,
+    ranksep=0.65
+  ];
+  node [
+    shape=rect,
+    style="rounded,filled",
+    color="#64748b",
+    fillcolor="#111827",
+    fontcolor="#eef2ff",
+    fontname="Inter",
+    margin="0.18,0.12"
+  ];
+  edge [
+    color="#94a3b8",
+    fontcolor="#cbd5e1",
+    fontname="Inter"
+  ];
+
+  read [label="1. Read the codebase\nroutes, workers, stores, tools"];
+  evidence [label="2. Collect evidence\nstate, traces, evals, deploys"];
+  score [label="3. Score 12 dimensions\n0-5 with receipts"];
+  floor [label="4. Set maturity floor\nlowest critical dimension"];
+  delta [label="5. Find upgrade path\nnext missing control layer"];
+  decision [label="6. Decide readiness\nship, refactor, gate, or research"];
+
+  read -> evidence -> score -> floor -> delta -> decision;
+
+  subgraph cluster_receipts {
+    label="Receipts that matter";
+    color="#334155";
+    fontcolor="#cbd5e1";
+    traces [label="Trace logs"];
+    json [label="JSON state"];
+    tests [label="Harness tests"];
+    incidents [label="Failure reports"];
+  }
+
+  traces -> evidence [style=dashed];
+  json -> evidence [style=dashed];
+  tests -> evidence [style=dashed];
+  incidents -> evidence [style=dashed];
+}
