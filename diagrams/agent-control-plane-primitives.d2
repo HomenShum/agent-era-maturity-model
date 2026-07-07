@@ -1,0 +1,96 @@
+direction: right
+
+classes: {
+  objective: {
+    style.fill: "#18233a"
+    style.stroke: "#7c9cff"
+    style.font-color: "#f8fafc"
+  }
+  action: {
+    style.fill: "#132b21"
+    style.stroke: "#36d399"
+    style.font-color: "#f8fafc"
+  }
+  memory: {
+    style.fill: "#10283d"
+    style.stroke: "#49b6ff"
+    style.font-color: "#f8fafc"
+  }
+  proof: {
+    style.fill: "#302514"
+    style.stroke: "#f4b64a"
+    style.font-color: "#f8fafc"
+  }
+  guard: {
+    style.fill: "#31171b"
+    style.stroke: "#ff6b6b"
+    style.font-color: "#f8fafc"
+  }
+}
+
+goal: "Goal graph\nintent, subgoals,\ndone criteria" {
+  class: objective
+}
+
+delegation: "Delegation\nworkers, lanes,\nhandoffs" {
+  class: objective
+}
+
+tools: "Tool authority\nschemas, scopes,\napprovals" {
+  class: action
+}
+
+connectors: "MCP/connectors\nresources, prompts,\ntools" {
+  class: action
+}
+
+state: "State + memory\nsessions, reducers,\ncompaction" {
+  class: memory
+}
+
+context: "Context assembly\nretrieval, freshness,\nconstraints" {
+  class: memory
+}
+
+harness: "Harness\nschemas, guardrails,\nretries" {
+  class: guard
+}
+
+hooks: "Hooks\npolicy-as-code,\nstop gates" {
+  class: guard
+}
+
+evals: "Evals\nverifiers,\ndone gates" {
+  class: proof
+}
+
+traces: "Trace receipts\nstate diffs, cost,\nlatency" {
+  class: proof
+}
+
+artifacts: "Artifact ledger\nprovenance,\nreview state" {
+  class: proof
+}
+
+sandbox: "Sandbox\nworkspace,\nrollback" {
+  class: guard
+}
+
+governance: "Governance\nidentity, policy,\naccountability" {
+  class: guard
+}
+
+goal -> context: "asks"
+context -> tools: "binds"
+tools -> connectors: "execute through"
+connectors -> state: "return observations"
+state -> delegation: "schedules"
+delegation -> harness: "runs inside"
+harness -> hooks: "enforces"
+hooks -> evals: "gates"
+evals -> traces: "records"
+traces -> artifacts: "links"
+artifacts -> governance: "audits"
+governance -> sandbox: "constrains"
+sandbox -> tools: "bounds"
+traces -> goal: "retargets"

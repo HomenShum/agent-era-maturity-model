@@ -31,6 +31,19 @@ The maturity question is not "does it use an LLM?" The question is:
 
 > Can the system own work in a way humans can steer, inspect, bound, and trust?
 
+## Repository Map
+
+Read this repo in layers:
+
+| Section | What it answers |
+|---|---|
+| [History Timeline](#history-timeline) | How the agent era emerged, including the viral failures that forced better control planes. |
+| [Agent Markdown Artifact Catalog](#agent-markdown-artifact-catalog) | Which repo files, rules, skills, memories, hooks, and docs agents now read. |
+| [The 2027 Moment](#the-2027-moment) / [The 2028 Moment](#the-2028-moment) | Why the next jump is from agent demos to agent labor infrastructure. |
+| [Control Plane Stack](#control-plane-stack) | The operating surface around humans, models, tools, state, and policy. |
+| [First-Class Agent Primitives](#first-class-agent-primitives) | The concrete concepts a mature codebase should expose as state, policy, or receipts. |
+| [The 12 Dimensions](#the-12-dimensions) | The scoring rubric for judging a real codebase. |
+
 ## History Timeline
 
 The rubric is grounded in a dated source timeline. This is the public history
@@ -184,6 +197,38 @@ control plane around models, humans, tools, and state.
   <img src="assets/control-plane-stack.svg" alt="Agent-era control plane stack showing human intent, intent router, reducer, durable state, worker harness, policy, observability, and external world" width="960">
 </p>
 
+## First-Class Agent Primitives
+
+These are the control-plane concepts that should become explicit in a mature
+agent codebase. They are not model features. They are the state, policy,
+execution, and evidence surfaces around the model.
+
+<p align="center">
+  <img src="assets/agent-control-plane-primitives.svg" alt="Agent control plane primitive map showing goals, delegation, tools, connectors, state, context, harnesses, hooks, evals, traces, artifacts, sandboxing, and governance" width="960">
+</p>
+
+| Primitive | What it controls | Receipts that prove it exists |
+|---|---|---|
+| Goal and task graph | Durable user intent, subgoals, dependencies, cancellation, retargeting, and done criteria. | Goal graph JSON, task queue, dependency edges, completion criteria, retarget log |
+| Tool authority and capability model | Which tools exist, what each can touch, and when human or policy approval is required. | Tool schemas, capability scopes, allow/ask/deny rules, approvals, tool replay logs |
+| MCP and connector layer | Standardized access to external data and tools through resources, prompts, tools, transports, and trust boundaries. | MCP server list, resource inventory, connector auth policy, transport logs |
+| State, memory, and compaction | Durable product state, session history, working context, semantic memory, episodic memory, and summaries. | State reducer, session store, memory records, summary snapshots, compaction policy |
+| Context assembly and retrieval | The right facts, tools, constraints, recency, and known unknowns for each step. | Context bundle, retrieval traces, freshness metadata, prompt contract, source ledger |
+| Harness, schemas, guardrails, and retries | Typed inputs, structured outputs, validators, guardrails, fallbacks, and failure handling around model calls. | Structured output schema, validator logs, guardrail decisions, retry policy, golden traces |
+| Lifecycle hooks and policy-as-code | Deterministic handlers at prompt, tool, stop, subagent, and compaction lifecycle events. | Hook config, hook execution log, blocked action, post-edit validator, stop gate |
+| Evals, verifiers, and done gates | External proof that work progressed or completed. | Eval suite, tests, state assertions, visual checks, done gate log |
+| Observability, traces, and receipts | Reconstructable execution history across intent, model calls, tool calls, state diffs, errors, cost, and latency. | Trace timeline, state snapshots, tool-call log, error/retry log, raw JSON receipts |
+| Cost, latency, and budget policy | Expected and observed spend, token use, timeout, model routing, fan-out, and worker budgets. | Budget policy, token logs, model routing table, latency SLO, worker budget ledger |
+| Artifact ledger and provenance | Outputs with owner, inputs, generating activity, version, review state, trace links, and downstream use. | Artifact manifest, provenance record, review status, source links, version history |
+| Sandbox, workspace, and rollback | Runtime isolation, writable roots, network policy, secrets boundaries, checkpoints, and recovery. | Sandbox mode, writable roots, network policy, worktree/branch strategy, rollback checkpoint |
+| Parallel delegation and worker lanes | Role-specific workers, handoffs, dependencies, artifact ownership, fan-in, and budget limits. | Worker queue, handoff records, lane ownership, dependency graph, fan-in summary |
+| Governance, identity, and accountability | Who or what acted, under whose authority, according to which policy, with what audit retention. | Agent identity, policy bundle, approval actor, audit retention, organization standard |
+
+Full primitive ledger:
+[`data/agent-control-plane-primitives.json`](data/agent-control-plane-primitives.json).
+Standalone digest:
+[`docs/agent-control-plane-primitives.md`](docs/agent-control-plane-primitives.md).
+
 ## The 12 Dimensions
 
 Score each dimension from `0` to `5`. The overall level is not the average. The
@@ -232,6 +277,7 @@ The diagrams are the readable layer. The JSON is the source of truth.
 | [`examples/room-os-assessment.json`](examples/room-os-assessment.json) | Example assessment for [Room OS](https://github.com/HomenShum/room-os) |
 | [`data/agent-era-history-timeline.json`](data/agent-era-history-timeline.json) | Source-backed agent-era history, news, and projection ledger |
 | [`data/agent-markdown-artifact-catalog.json`](data/agent-markdown-artifact-catalog.json) | Catalog of agent-facing Markdown, rules, skills, memory, and spec artifacts |
+| [`data/agent-control-plane-primitives.json`](data/agent-control-plane-primitives.json) | First-class agent control-plane primitives, receipts, failure modes, and sources |
 
 Minimal assessment shape:
 
@@ -342,6 +388,7 @@ Sources:
 | [`diagrams/control-plane-stack.puml`](diagrams/control-plane-stack.puml) | PlantUML via Kroki | [`assets/control-plane-stack.svg`](assets/control-plane-stack.svg) |
 | [`diagrams/assessment-flow.dot`](diagrams/assessment-flow.dot) | Graphviz via Kroki | [`assets/assessment-flow.svg`](assets/assessment-flow.svg) |
 | [`diagrams/context-harness-loop.d2`](diagrams/context-harness-loop.d2) | D2 via Kroki | [`assets/context-harness-loop.svg`](assets/context-harness-loop.svg) |
+| [`diagrams/agent-control-plane-primitives.d2`](diagrams/agent-control-plane-primitives.d2) | D2 via Kroki | [`assets/agent-control-plane-primitives.svg`](assets/agent-control-plane-primitives.svg) |
 | [`diagrams/agent-era-history.dot`](diagrams/agent-era-history.dot) | Graphviz via Kroki | [`assets/agent-era-history.svg`](assets/agent-era-history.svg) |
 
 Render locally:

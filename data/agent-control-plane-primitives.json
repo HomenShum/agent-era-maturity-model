@@ -1,0 +1,163 @@
+{
+  "name": "Agent Control Plane Primitives",
+  "lastReviewed": "2026-07-07",
+  "scope": "First-class concepts that mature agent systems expose as state, policy, receipts, or reviewable artifacts.",
+  "primitives": [
+    {
+      "name": "Goal and task graph",
+      "job": "Represent user intent as durable goals, subgoals, dependencies, completion criteria, cancellation, and retarget history.",
+      "receipts": ["goal graph JSON", "task queue", "dependency edges", "completion criteria", "retarget log"],
+      "failureIfMissing": "The agent treats every user message as a fresh prompt, loses prior work, or declares done without a durable objective.",
+      "sources": [
+        { "title": "OpenAI Agents SDK guide", "url": "https://developers.openai.com/api/docs/guides/agents" },
+        { "title": "OpenAI Agents SDK handoffs", "url": "https://openai.github.io/openai-agents-python/handoffs/" },
+        { "title": "Anthropic Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents" }
+      ]
+    },
+    {
+      "name": "Tool authority and capability model",
+      "job": "Define what the agent can do, which tools are available, what each tool can touch, and when humans or policy must approve.",
+      "receipts": ["tool schemas", "capability scopes", "allow/ask/deny rules", "approval records", "tool replay logs"],
+      "failureIfMissing": "A tool-capable agent can take unsafe or irrelevant actions because natural-language instructions are treated as permissions.",
+      "sources": [
+        { "title": "OpenAI function calling", "url": "https://developers.openai.com/api/docs/guides/function-calling" },
+        { "title": "OpenAI Codex permissions", "url": "https://developers.openai.com/codex/permissions" },
+        { "title": "Claude Code permissions", "url": "https://code.claude.com/docs/en/permissions" },
+        { "title": "Anthropic Writing tools for agents", "url": "https://www.anthropic.com/engineering/writing-tools-for-agents" }
+      ]
+    },
+    {
+      "name": "MCP and connector layer",
+      "job": "Standardize how agents reach external data and tools through typed resources, prompts, tools, transports, and connector trust boundaries.",
+      "receipts": ["MCP server list", "resource inventory", "tool schemas", "connector auth policy", "transport logs"],
+      "failureIfMissing": "Every integration becomes a bespoke tool call, and the system cannot reason cleanly about data authority or tool trust.",
+      "sources": [
+        { "title": "Model Context Protocol specification", "url": "https://modelcontextprotocol.io/specification/2025-06-18" },
+        { "title": "MCP resources", "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources" },
+        { "title": "Anthropic MCP launch", "url": "https://www.anthropic.com/news/model-context-protocol" }
+      ]
+    },
+    {
+      "name": "State, memory, and compaction",
+      "job": "Separate durable product state, session history, episodic memory, semantic memory, working context, and summaries created during compaction.",
+      "receipts": ["state reducer", "session store", "memory records", "summary snapshots", "compaction policy"],
+      "failureIfMissing": "The transcript becomes the database, long tasks drift, and important state disappears when context is trimmed.",
+      "sources": [
+        { "title": "Anthropic context engineering", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
+        { "title": "OpenAI Agents SDK sessions", "url": "https://openai.github.io/openai-agents-python/sessions/" },
+        { "title": "OpenAI Agents SDK context", "url": "https://openai.github.io/openai-agents-python/context/" }
+      ]
+    },
+    {
+      "name": "Context assembly and retrieval",
+      "job": "Build the right context window for each step: task state, retrieved facts, tool affordances, constraints, recency, and known unknowns.",
+      "receipts": ["context bundle", "retrieval traces", "freshness metadata", "prompt contract", "source ledger"],
+      "failureIfMissing": "The agent either sees too little to act correctly or too much to reason reliably.",
+      "sources": [
+        { "title": "Anthropic context engineering", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
+        { "title": "LangChain context engineering", "url": "https://docs.langchain.com/oss/python/langchain/context-engineering" },
+        { "title": "OpenAI Agents SDK context", "url": "https://openai.github.io/openai-agents-python/context/" }
+      ]
+    },
+    {
+      "name": "Harness, schemas, guardrails, and retries",
+      "job": "Wrap model calls with typed inputs, structured outputs, validators, guardrails, retries, fallbacks, and explicit failure handling.",
+      "receipts": ["structured output schema", "validator logs", "guardrail decisions", "retry policy", "golden traces"],
+      "failureIfMissing": "The model can produce plausible text that looks done while violating the real contract.",
+      "sources": [
+        { "title": "Martin Fowler harness engineering", "url": "https://martinfowler.com/articles/harness-engineering.html" },
+        { "title": "OpenAI Agents SDK guardrails", "url": "https://openai.github.io/openai-agents-python/guardrails/" },
+        { "title": "OpenAI function calling", "url": "https://developers.openai.com/api/docs/guides/function-calling" }
+      ]
+    },
+    {
+      "name": "Lifecycle hooks and policy-as-code",
+      "job": "Run deterministic code at lifecycle events such as prompt submit, before tool use, after tool use, stop, subagent start/stop, and compaction.",
+      "receipts": ["hook config", "hook execution log", "blocked action", "post-edit validator", "stop gate"],
+      "failureIfMissing": "Important checks depend on the model remembering to do them instead of the harness enforcing them.",
+      "sources": [
+        { "title": "OpenAI Codex hooks", "url": "https://developers.openai.com/codex/hooks" },
+        { "title": "Claude Code hooks", "url": "https://code.claude.com/docs/en/hooks" },
+        { "title": "VS Code Agent hooks", "url": "https://code.visualstudio.com/docs/agent-customization/hooks" },
+        { "title": "OpenCode plugins and events", "url": "https://opencode.ai/docs/plugins/" }
+      ]
+    },
+    {
+      "name": "Evals, verifiers, and done gates",
+      "job": "Define how the system proves progress and completion through tests, state assertions, golden traces, regression suites, and evaluator loops.",
+      "receipts": ["eval suite", "unit and integration tests", "state assertions", "visual checks", "done gate log"],
+      "failureIfMissing": "The agent says it finished because the text sounds finished, not because the work passed an external verifier.",
+      "sources": [
+        { "title": "Anthropic Demystifying evals for AI agents", "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" },
+        { "title": "METR task-completion time horizon", "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
+        { "title": "Anthropic Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents" }
+      ]
+    },
+    {
+      "name": "Observability, traces, and receipts",
+      "job": "Record enough data for a reviewer to reconstruct what happened: intent, model calls, tool calls, state diffs, errors, retries, cost, and latency.",
+      "receipts": ["trace timeline", "state snapshots", "tool-call log", "error and retry log", "raw JSON receipts"],
+      "failureIfMissing": "A failure becomes a screenshot and a guess instead of an inspectable incident.",
+      "sources": [
+        { "title": "OpenAI Agents SDK tracing", "url": "https://openai.github.io/openai-agents-python/tracing/" },
+        { "title": "OpenTelemetry AI agent observability", "url": "https://opentelemetry.io/blog/2025/ai-agent-observability/" },
+        { "title": "AI SDK telemetry", "url": "https://ai-sdk.dev/docs/ai-sdk-core/telemetry" }
+      ]
+    },
+    {
+      "name": "Cost, latency, and budget policy",
+      "job": "Expose expected and observed model/tool cost, latency, timeout, token use, fan-out budget, and model-routing decisions before work expands.",
+      "receipts": ["budget policy", "token logs", "model routing table", "latency SLO", "worker budget ledger"],
+      "failureIfMissing": "Parallel agents can silently burn money, exceed latency expectations, or choose expensive models without accountability.",
+      "sources": [
+        { "title": "AI SDK telemetry", "url": "https://ai-sdk.dev/docs/ai-sdk-core/telemetry" },
+        { "title": "AI SDK observability integrations", "url": "https://ai-sdk.dev/providers/observability/scorecard" },
+        { "title": "OpenAI Agents SDK tracing", "url": "https://openai.github.io/openai-agents-python/tracing/" }
+      ]
+    },
+    {
+      "name": "Artifact ledger and provenance",
+      "job": "Track outputs as artifacts with owner, inputs, generating activity, version, review state, trace links, and downstream use.",
+      "receipts": ["artifact manifest", "provenance record", "review status", "source links", "version history"],
+      "failureIfMissing": "Generated plans, docs, code, and screenshots cannot be trusted because no one can tell where they came from or what state produced them.",
+      "sources": [
+        { "title": "W3C PROV data model", "url": "https://www.w3.org/TR/prov-dm/" },
+        { "title": "SLSA build provenance", "url": "https://slsa.dev/spec/draft/build-provenance" },
+        { "title": "GitHub Artifact Attestations", "url": "https://github.blog/enterprise-software/devsecops/enhance-build-security-and-reach-slsa-level-3-with-github-artifact-attestations/" }
+      ]
+    },
+    {
+      "name": "Sandbox, workspace, and rollback",
+      "job": "Define where the agent runs, what it can read/write, how network and secrets are bounded, and how work can be checkpointed or rolled back.",
+      "receipts": ["sandbox mode", "writable roots", "network policy", "worktree/branch strategy", "rollback checkpoint"],
+      "failureIfMissing": "A capable agent can damage production, leak secrets, or leave half-applied changes with no recovery path.",
+      "sources": [
+        { "title": "OpenAI Codex sandboxing", "url": "https://developers.openai.com/codex/concepts/sandboxing" },
+        { "title": "OpenAI Codex approvals and security", "url": "https://developers.openai.com/codex/agent-approvals-security" },
+        { "title": "Claude Code permissions", "url": "https://code.claude.com/docs/en/permissions" }
+      ]
+    },
+    {
+      "name": "Parallel delegation and worker lanes",
+      "job": "Split work across agents or workers with role-specific context, dependency tracking, artifact ownership, fan-in, and budget limits.",
+      "receipts": ["worker queue", "handoff records", "lane ownership", "dependency graph", "fan-in summary"],
+      "failureIfMissing": "Adding more agents creates duplicated work, overlapping writes, inconsistent outputs, and hidden budget spikes.",
+      "sources": [
+        { "title": "OpenAI Agents SDK handoffs", "url": "https://openai.github.io/openai-agents-python/handoffs/" },
+        { "title": "OpenAI Agents SDK guide", "url": "https://developers.openai.com/api/docs/guides/agents" },
+        { "title": "Anthropic Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents" }
+      ]
+    },
+    {
+      "name": "Governance, identity, and accountability",
+      "job": "Attach agent actions to accountable identities, policies, approvals, procurement rules, organization standards, and audit retention.",
+      "receipts": ["agent identity", "policy bundle", "approval actor", "audit retention", "organization standard"],
+      "failureIfMissing": "The organization cannot tell who or what acted, under whose authority, or whether the action complied with policy.",
+      "sources": [
+        { "title": "OpenAI Codex approvals and security", "url": "https://developers.openai.com/codex/agent-approvals-security" },
+        { "title": "Linux Foundation Agentic AI Foundation", "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" },
+        { "title": "GitHub Copilot cloud agent", "url": "https://docs.github.com/copilot/concepts/agents/cloud-agent/about-cloud-agent" }
+      ]
+    }
+  ]
+}

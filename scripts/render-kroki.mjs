@@ -10,6 +10,7 @@ const diagrams = [
   { type: "plantuml", source: "diagrams/control-plane-stack.puml", output: "assets/control-plane-stack.svg" },
   { type: "graphviz", source: "diagrams/assessment-flow.dot", output: "assets/assessment-flow.svg" },
   { type: "d2", source: "diagrams/context-harness-loop.d2", output: "assets/context-harness-loop.svg" },
+  { type: "d2", source: "diagrams/agent-control-plane-primitives.d2", output: "assets/agent-control-plane-primitives.svg" },
   { type: "graphviz", source: "diagrams/agent-era-history.dot", output: "assets/agent-era-history.svg" }
 ];
 
